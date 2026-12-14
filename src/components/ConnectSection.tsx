@@ -21,7 +21,7 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [ward, setWard] = useState(WARDS_LIST[0].bn);
-  const [topic, setTopic] = useState('');
+  const [village, setVillage] = useState('');
   const [details, setDetails] = useState('');
   const [error, setError] = useState('');
   const [receipt, setReceipt] = useState<SavedSubmission | null>(null);
@@ -38,7 +38,7 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
     }
 
     setError('');
-    const refId = `DS-${String(Date.now()).slice(-6)}`;
+    const refId = `PU-${String(Date.now()).slice(-6)}`;
     const submission: SavedSubmission = {
       refId,
       mode,
@@ -64,44 +64,44 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
     setReceipt(submission);
     setName('');
     setPhone('');
-    setTopic('');
+    setVillage('');
     setDetails('');
   };
 
   return (
-    <section id="connect" className="py-16 lg:py-24 bg-[#F9F7F3]">
+    <section id="connect" className="py-16 lg:py-24 bg-[#F8FAF8]">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Outreach Info */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium text-[#14532D] tracking-wide mb-2">
+            <p className="text-xs font-semibold text-[#04571B] tracking-wide mb-2">
               {lang === 'bn' ? 'অধ্যায় ০৬ · নাগরিক সংযোগ ও মতামত' : 'Chapter 06 · Citizen Desk & Outreach'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#18181B]">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#141A15]">
               {lang === 'bn'
-                ? 'আপনার এলাকার সমস্যা জানান অথবা স্বেচ্ছাসেবক হিসেবে যুক্ত হোন'
-                : 'Share a Neighborhood Concern or Join as a Volunteer'}
+                ? 'পাহাড়পুর গড়ার পরামর্শ দিন অথবা স্বেচ্ছাসেবক হিসেবে যুক্ত হোন'
+                : 'Share Ideas for Paharpur or Join as a Volunteer'}
             </h2>
-            <p className="mt-4 text-[15.5px] leading-[1.8] text-[#44403C]">
+            <p className="mt-4 text-[15.5px] leading-[1.8] text-[#37413B]">
               {lang === 'bn'
-                ? 'পুরান ঢাকা, ঢাকা-৭ এবং ঢাকা মহানগর দক্ষিণের প্রতিটি ওয়ার্ডের নাগরিক সমস্যা, উন্নয়ন প্রস্তাবনা এবং সাংগঠনিক কার্যক্রমে যুক্ত হতে সরাসরি বার্তা পাঠান।'
-                : 'Whether reporting a ward infrastructure concern in Old Dhaka or joining Dhaka Metropolitan South grassroots organizing, your message reaches our civic desk directly.'}
+                ? '১০ নং পাহাড়পুর ইউনিয়নের ১ থেকে ৯ নং ওয়ার্ডের যেকোনো গ্রামের রাস্তাঘাট, নাগরিক সমস্যা, উন্নয়ন প্রস্তাবনা এবং প্রবাসী ভাইদের মতামত সরাসরি আমাদের কাছে পাঠান।'
+                : 'Residents across all 9 wards and 41 villages of 10 No. Paharpur Union—as well as expatriate supporters—can send concerns, suggestions, or volunteer sign-ups directly here.'}
             </p>
 
             <dl className="mt-8 divide-y divide-stone-200 border-t border-b border-stone-200">
               <div className="py-4">
-                <dt className="text-xs font-medium text-[#57534E]">
-                  {lang === 'bn' ? 'সাংগঠনিক অধিক্ষেত্র' : 'Organizational Jurisdiction'}
+                <dt className="text-xs font-medium text-[#4A554E]">
+                  {lang === 'bn' ? 'ইউনিয়ন ও অবস্থান' : 'Union & Jurisdiction'}
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-[#18181B]">
+                <dd className="mt-1 text-sm font-medium text-[#141A15]">
                   {lang === 'bn'
-                    ? 'ঢাকা মহানগর দক্ষিণ · বংশাল, লালবাগ, কামরাঙ্গীরচর, চকবাজার ও কোতোয়ালি'
-                    : 'Dhaka Metropolitan South · Bangshal, Lalbagh, Kamrangirchar, Chawkbazar & Kotwali'}
+                    ? '১০ নং পাহাড়পুর ইউনিয়ন (অলিপুর, মুকুন্দপুর), বিজয়নগর উপজেলা, ব্রাহ্মণবাড়িয়া'
+                    : '10 No. Paharpur Union (Olipur, Mukundapur), Bijoynagar Upazila, Brahmanbaria'}
                 </dd>
               </div>
 
               <div className="py-4">
-                <dt className="text-xs font-medium text-[#57534E]">
+                <dt className="text-xs font-medium text-[#4A554E]">
                   {lang === 'bn' ? 'অফিসিয়াল ফেসবুক পেজ' : 'Official Facebook Page'}
                 </dt>
                 <dd className="mt-1">
@@ -109,27 +109,27 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                     href={OFFICIAL_LINKS.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14532D] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#04571B] hover:underline"
                   >
                     <span>facebook.com/mdeshaqsarker.fb</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 text-[#D61F26]" />
                   </a>
                 </dd>
               </div>
 
               <div className="py-4">
-                <dt className="text-xs font-medium text-[#57534E]">
-                  {lang === 'bn' ? 'ওয়েব পোর্টাল' : 'Web Portal'}
+                <dt className="text-xs font-medium text-[#4A554E]">
+                  {lang === 'bn' ? 'ইউনিয়ন তথ্য বাতায়ন' : 'Union Information Portal'}
                 </dt>
                 <dd className="mt-1">
                   <a
-                    href={OFFICIAL_LINKS.website}
+                    href={OFFICIAL_LINKS.unionPortal}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#18181B] hover:text-[#14532D] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141A15] hover:text-[#04571B] transition-colors"
                   >
-                    <span>ishaqsarker.com</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#57534E]" />
+                    <span>paharpurup.brahmanbaria.gov.bd</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#4A554E]" />
                   </a>
                 </dd>
               </div>
@@ -141,7 +141,7 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
             {/* Segmented Mode Switch */}
             <div
               role="tablist"
-              className="grid grid-cols-2 gap-1 p-1 bg-[#EFECE6] rounded-lg mb-8"
+              className="grid grid-cols-2 gap-1 p-1 bg-[#EDF3EE] rounded-lg mb-8"
             >
               <button
                 type="button"
@@ -154,8 +154,8 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                 }}
                 className={`py-2.5 px-3 text-sm font-medium rounded-md transition-colors whitespace-nowrap truncate cursor-pointer ${
                   mode === 'message'
-                    ? 'bg-white text-[#18181B] shadow-xs'
-                    : 'text-[#57534E] hover:text-[#18181B]'
+                    ? 'bg-white text-[#04571B] shadow-xs'
+                    : 'text-[#4A554E] hover:text-[#141A15]'
                 }`}
               >
                 {lang === 'bn' ? 'নাগরিক সমস্যা ও মতামত' : 'Citizen Message'}
@@ -171,8 +171,8 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                 }}
                 className={`py-2.5 px-3 text-sm font-medium rounded-md transition-colors whitespace-nowrap truncate cursor-pointer ${
                   mode === 'volunteer'
-                    ? 'bg-white text-[#18181B] shadow-xs'
-                    : 'text-[#57534E] hover:text-[#18181B]'
+                    ? 'bg-white text-[#04571B] shadow-xs'
+                    : 'text-[#4A554E] hover:text-[#141A15]'
                 }`}
               >
                 {lang === 'bn' ? 'স্বেচ্ছাসেবক হিসেবে যুক্ত হোন' : 'Join as Volunteer'}
@@ -182,37 +182,37 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
             {receipt ? (
               <div className="py-6">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-[#14532D] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-6 h-6 text-[#04571B] shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-serif text-2xl font-semibold text-[#18181B]">
+                    <h3 className="font-serif text-2xl font-semibold text-[#141A15]">
                       {lang === 'bn'
                         ? 'আপনার বার্তা সফলভাবে নথিভুক্ত হয়েছে'
                         : 'Your Submission Has Been Recorded'}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4A554E]">
                       {lang === 'bn'
-                        ? `ধন্যবাদ, ${receipt.name}। আপনার তথ্য আমাদের নাগরিক সমন্বয় ডেস্কে সংরক্ষিত হয়েছে। প্রয়োজনে সরাসরি ফেসবুক পেজের ইনবক্সেও যোগাযোগ করতে পারেন।`
-                        : `Thank you, ${receipt.name}. Your inquiry has been logged for our ward outreach desk. You may also reach out directly via the official Facebook page.`}
+                        ? `জাযাকাল্লাহু খাইরান ও ধন্যবাদ, ${receipt.name}। আপনার তথ্য পাহাড়পুর ইউনিয়ন সমন্বয় ডেস্কে সংরক্ষিত হয়েছে। প্রয়োজনে সরাসরি ফেসবুক পেজের ইনবক্সেও যোগাযোগ করতে পারেন।`
+                        : `Thank you, ${receipt.name}. Your inquiry has been logged for our Paharpur Union outreach team. You may also message directly via our official Facebook page.`}
                     </p>
                   </div>
                 </div>
 
                 <dl className="mt-6 py-4 border-y border-stone-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                   <div>
-                    <dt className="text-[#57534E]">
+                    <dt className="text-[#4A554E]">
                       {lang === 'bn' ? 'রেফারেন্স নম্বর' : 'Reference ID'}
                     </dt>
-                    <dd className="mt-1 font-semibold text-[#18181B] tabular-nums">
+                    <dd className="mt-1 font-semibold text-[#141A15] tabular-nums">
                       {receipt.refId}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#57534E]">{lang === 'bn' ? 'ওয়ার্ড' : 'Ward'}</dt>
-                    <dd className="mt-1 font-medium text-[#18181B]">{receipt.ward}</dd>
+                    <dt className="text-[#4A554E]">{lang === 'bn' ? 'ওয়ার্ড' : 'Ward'}</dt>
+                    <dd className="mt-1 font-medium text-[#141A15]">{receipt.ward}</dd>
                   </div>
                   <div>
-                    <dt className="text-[#57534E]">{lang === 'bn' ? 'তারিখ' : 'Date'}</dt>
-                    <dd className="mt-1 font-medium text-[#18181B] tabular-nums">
+                    <dt className="text-[#4A554E]">{lang === 'bn' ? 'তারিখ' : 'Date'}</dt>
+                    <dd className="mt-1 font-medium text-[#141A15] tabular-nums">
                       {receipt.timestamp}
                     </dd>
                   </div>
@@ -222,7 +222,7 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                   <button
                     type="button"
                     onClick={() => setReceipt(null)}
-                    className="px-5 py-2.5 text-sm font-medium text-white bg-[#14532D] hover:bg-[#0F3F22] rounded-md transition-colors cursor-pointer"
+                    className="px-5 py-2.5 text-sm font-medium text-white bg-[#04571B] hover:bg-[#034114] rounded-md transition-colors cursor-pointer"
                   >
                     {lang === 'bn' ? 'নতুন বার্তা পাঠান' : 'Send Another Message'}
                   </button>
@@ -230,10 +230,10 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                     href={OFFICIAL_LINKS.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-[#18181B] border border-stone-300 hover:border-[#18181B] rounded-md transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-[#141A15] border border-stone-300 hover:border-[#04571B] rounded-md transition-colors"
                   >
                     <span>{lang === 'bn' ? 'ফেসবুক পেজে যান' : 'Go to Facebook'}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#14532D]" />
+                    <ArrowUpRight className="w-4 h-4 text-[#D61F26]" />
                   </a>
                 </div>
               </div>
@@ -243,7 +243,7 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                   <div>
                     <label
                       htmlFor="citizen-name"
-                      className="block text-xs font-medium text-[#27272A] mb-1.5"
+                      className="block text-xs font-medium text-[#1F2922] mb-1.5"
                     >
                       {lang === 'bn' ? 'আপনার পূর্ণ নাম *' : 'Full Name *'}
                     </label>
@@ -252,8 +252,8 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder={lang === 'bn' ? 'যেমন: মো. রাশেদ হাসান' : 'e.g. Rashed Hasan'}
-                      className="w-full px-3.5 py-2.5 text-sm text-[#18181B] bg-[#F9F7F3] border border-stone-300 rounded-md focus:bg-white focus:border-[#14532D] outline-none transition-colors"
+                      placeholder={lang === 'bn' ? 'যেমন: মো. রিয়াজুল হাসান' : 'e.g. Riyajul Hasan'}
+                      className="w-full px-3.5 py-2.5 text-sm text-[#141A15] bg-[#F8FAF8] border border-stone-300 rounded-md focus:bg-white focus:border-[#04571B] outline-none transition-colors"
                       required
                     />
                   </div>
@@ -261,7 +261,7 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                   <div>
                     <label
                       htmlFor="citizen-phone"
-                      className="block text-xs font-medium text-[#27272A] mb-1.5"
+                      className="block text-xs font-medium text-[#1F2922] mb-1.5"
                     >
                       {lang === 'bn' ? 'মোবাইল নম্বর *' : 'Mobile Number *'}
                     </label>
@@ -271,7 +271,7 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={lang === 'bn' ? '০১XXXXXXXXX' : '01XXXXXXXXX'}
-                      className="w-full px-3.5 py-2.5 text-sm text-[#18181B] bg-[#F9F7F3] border border-stone-300 rounded-md focus:bg-white focus:border-[#14532D] outline-none transition-colors tabular-nums"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#141A15] bg-[#F8FAF8] border border-stone-300 rounded-md focus:bg-white focus:border-[#04571B] outline-none transition-colors tabular-nums"
                       required
                     />
                   </div>
@@ -281,15 +281,15 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                   <div>
                     <label
                       htmlFor="citizen-ward"
-                      className="block text-xs font-medium text-[#27272A] mb-1.5"
+                      className="block text-xs font-medium text-[#1F2922] mb-1.5"
                     >
-                      {lang === 'bn' ? 'এলাকা / ওয়ার্ড নির্বাচন করুন' : 'Select Area / Ward'}
+                      {lang === 'bn' ? 'ওয়ার্ড নির্বাচন করুন' : 'Select Ward'}
                     </label>
                     <select
                       id="citizen-ward"
                       value={ward}
                       onChange={(e) => setWard(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm text-[#18181B] bg-[#F9F7F3] border border-stone-300 rounded-md focus:bg-white focus:border-[#14532D] outline-none transition-colors"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#141A15] bg-[#F8FAF8] border border-stone-300 rounded-md focus:bg-white focus:border-[#04571B] outline-none transition-colors"
                     >
                       {WARDS_LIST.map((w, idx) => (
                         <option key={idx} value={w[lang]}>
@@ -301,32 +301,22 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
 
                   <div>
                     <label
-                      htmlFor="citizen-topic"
-                      className="block text-xs font-medium text-[#27272A] mb-1.5"
+                      htmlFor="citizen-village"
+                      className="block text-xs font-medium text-[#1F2922] mb-1.5"
                     >
-                      {mode === 'message'
-                        ? lang === 'bn'
-                          ? 'বিষয় (ঐচ্ছিক)'
-                          : 'Topic (Optional)'
-                        : lang === 'bn'
-                        ? 'আগ্রহের ক্ষেত্র (ঐচ্ছিক)'
-                        : 'Area of Interest (Optional)'}
+                      {lang === 'bn' ? 'গ্রামের নাম (ঐচ্ছিক)' : 'Village Name (Optional)'}
                     </label>
                     <input
-                      id="citizen-topic"
+                      id="citizen-village"
                       type="text"
-                      value={topic}
-                      onChange={(e) => setTopic(e.target.value)}
+                      value={village}
+                      onChange={(e) => setVillage(e.target.value)}
                       placeholder={
-                        mode === 'message'
-                          ? lang === 'bn'
-                            ? 'যেমন: জলাবদ্ধতা, সড়ক বা নাগরিক সেবা'
-                            : 'e.g. Drainage, Streetlights, Safety'
-                          : lang === 'bn'
-                          ? 'যেমন: যুব সংগঠন, মিডিয়া, সমাজসেবা'
-                          : 'e.g. Youth Outreach, Media, Relief'
+                        lang === 'bn'
+                          ? 'যেমন: মুকুন্দপুর, অলিপুর, পাহাড়পুর'
+                          : 'e.g. Mukundapur, Olipur, Paharpur'
                       }
-                      className="w-full px-3.5 py-2.5 text-sm text-[#18181B] bg-[#F9F7F3] border border-stone-300 rounded-md focus:bg-white focus:border-[#14532D] outline-none transition-colors"
+                      className="w-full px-3.5 py-2.5 text-sm text-[#141A15] bg-[#F8FAF8] border border-stone-300 rounded-md focus:bg-white focus:border-[#04571B] outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -334,15 +324,15 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                 <div>
                   <label
                     htmlFor="citizen-details"
-                    className="block text-xs font-medium text-[#27272A] mb-1.5"
+                    className="block text-xs font-medium text-[#1F2922] mb-1.5"
                   >
                     {mode === 'message'
                       ? lang === 'bn'
                         ? 'আপনার বার্তা বা এলাকার সমস্যার বিবরণ *'
-                        : 'Your Message or Neighborhood Concern *'
+                        : 'Your Message or Village Concern *'
                       : lang === 'bn'
                       ? 'আপনার সংক্ষিপ্ত পরিচয় ও যুক্ত হওয়ার আগ্রহ *'
-                      : 'Brief Introduction & How You Would Like to Help *'}
+                      : 'Brief Introduction & Volunteer Interest *'}
                   </label>
                   <textarea
                     id="citizen-details"
@@ -352,32 +342,32 @@ export function ConnectSection({ lang }: ConnectSectionProps) {
                     placeholder={
                       mode === 'message'
                         ? lang === 'bn'
-                          ? 'বিস্তারিত লিখুন...'
-                          : 'Write your message here...'
+                          ? 'আপনার গ্রামের সমস্যা বা উন্নয়ন পরামর্শ লিখুন...'
+                          : 'Write your village concern or development suggestion...'
                         : lang === 'bn'
-                        ? 'আপনার পেশা, এলাকা এবং স্বেচ্ছাসেবা সম্পর্কে লিখুন...'
-                        : 'Share your neighborhood, background, and volunteer interest...'
+                        ? 'আপনার পেশা, গ্রাম এবং প্রচার-স্বেচ্ছাসেবায় যুক্ত হওয়ার আগ্রহ লিখুন...'
+                        : 'Share your village, background, and how you would like to help...'
                     }
-                    className="w-full px-3.5 py-2.5 text-sm text-[#18181B] bg-[#F9F7F3] border border-stone-300 rounded-md focus:bg-white focus:border-[#14532D] outline-none transition-colors resize-y"
+                    className="w-full px-3.5 py-2.5 text-sm text-[#141A15] bg-[#F8FAF8] border border-stone-300 rounded-md focus:bg-white focus:border-[#04571B] outline-none transition-colors resize-y"
                     required
                   />
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-sm font-medium text-[#991B1B]">
+                  <p role="alert" className="text-sm font-medium text-[#D61F26]">
                     {error}
                   </p>
                 )}
 
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-                  <span className="text-xs text-[#57534E]">
+                  <span className="text-xs text-[#4A554E]">
                     {lang === 'bn'
                       ? 'আপনার ব্যক্তিগত তথ্য গোপনীয়তার সঙ্গে সংরক্ষিত থাকবে।'
-                      : 'Your contact details are kept confidential for outreach coordination.'}
+                      : 'Your contact details are kept confidential for union outreach.'}
                   </span>
                   <button
                     type="submit"
-                    className="px-6 py-3 text-sm font-medium text-white bg-[#14532D] hover:bg-[#0F3F22] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-6 py-3 text-sm font-medium text-white bg-[#04571B] hover:bg-[#034114] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {mode === 'message'
                       ? lang === 'bn'

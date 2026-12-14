@@ -16,12 +16,13 @@ export interface TimelineChapter {
   highlights: { bn: string[]; en: string[] };
   image: string;
   imageCaption: BilingualText;
+  isLogo?: boolean;
 }
 
 export interface ManifestoItem {
   id: string;
   number: string;
-  category: 'infrastructure' | 'youth' | 'safety' | 'heritage';
+  category: 'infrastructure' | 'youth' | 'safety' | 'governance';
   categoryLabel: BilingualText;
   title: BilingualText;
   description: BilingualText;
@@ -40,14 +41,14 @@ export interface AreaWardProfile {
 export interface GalleryPhoto {
   id: string;
   figureNumber: BilingualText;
-  category: 'outreach' | 'assembly' | 'heritage' | 'welfare';
+  category: 'branding' | 'outreach' | 'assembly' | 'welfare';
   categoryLabel: BilingualText;
   title: BilingualText;
   location: BilingualText;
   date: BilingualText;
   caption: BilingualText;
   src: string;
-  aspect: 'wide' | 'portrait' | 'standard';
+  aspect: 'wide' | 'square' | 'standard';
 }
 
 export interface PressArticle {
@@ -66,13 +67,13 @@ export interface PressArticle {
 export const OFFICIAL_LINKS = {
   facebook: 'https://www.facebook.com/mdeshaqsarker.fb',
   facebookHandle: '@mdeshaqsarker.fb',
-  website: 'https://ishaqsarker.com',
-  email: 'contact@ishaqsarker.com',
+  unionPortal: 'https://paharpurup.brahmanbaria.gov.bd',
 };
 
+export const BRAND_LOGO = '/assets/aistudio/20261214_120459_c8579a17.png';
+
 export const IMAGES = {
-  portrait: '/src/assets/images/hero_leader_portrait_1797226348786.jpg',
-  heritage: '/src/assets/images/old_dhaka_heritage_1797226349688.jpg',
+  logo: BRAND_LOGO,
   rally: '/src/assets/images/public_rally_dhaka_1797226349634.jpg',
   outreach: '/src/assets/images/community_outreach_1797226351487.jpg',
   youth: '/src/assets/images/youth_dialogue_ncp_1797226352703.jpg',
@@ -81,31 +82,31 @@ export const IMAGES = {
 
 export const HERO_METRICS = [
   {
-    value: { bn: '৩০০+', en: '300+' },
+    value: { bn: '৯টি ওয়ার্ড', en: '9 Wards' },
     label: {
-      bn: 'গণতান্ত্রিক আন্দোলনে রাজনৈতিক মামলা ও অটল সংগ্রাম',
-      en: 'Political cases faced during democratic street movements',
+      bn: '১০ নং পাহাড়পুর ইউনিয়নের প্রতিটি ওয়ার্ডে সরাসরি গণসংযোগ',
+      en: 'Direct grassroots outreach across all 9 wards of Paharpur Union',
     },
   },
   {
-    value: { bn: '১১,৫১৭', en: '11,517' },
+    value: { bn: '৪১টি গ্রাম', en: '41 Villages' },
     label: {
-      bn: 'ত্রয়োদশ সংসদ নির্বাচনে ঢাকা-৭ আসনে স্বতন্ত্র ভোট',
-      en: 'Independent votes secured in Dhaka-7 (13th Parliament)',
+      bn: 'মুকুন্দপুর, অলিপুর, পাহাড়পুর ও দাড়িয়াপুরসহ সমগ্র ইউনিয়ন',
+      en: 'Serving Mukundapur, Olipur, Paharpur, Dariapur & every village',
     },
   },
   {
-    value: { bn: '১৫টি ওয়ার্ড', en: '15 Wards' },
+    value: { bn: '৫টি হাট-বাজার', en: '5 Markets' },
     label: {
-      bn: 'লালবাগ, কামরাঙ্গীরচর, বংশাল ও কোতোয়ালিতে জনসংযোগ',
-      en: 'Grassroots coverage across Lalbagh, Bangshal & Kamrangirchar',
+      bn: 'মুকুন্দপুর স্টেশন ও তোফায়েলনগর বাজারসহ স্থানীয় বাণিজ্য কেন্দ্র',
+      en: 'Active engagement across Mukundapur Station & Tofayelnagar Bazars',
     },
   },
   {
-    value: { bn: '২৬ এপ্রিল ২০২৬', en: '26 Apr 2026' },
+    value: { bn: '২০.৮২ বর্গ কিমি', en: '20.82 sq km' },
     label: {
-      bn: 'এনসিপি ঢাকা মহানগর দক্ষিণের আহ্বায়ক হিসেবে দায়িত্ব',
-      en: 'Appointed Convener, NCP Dhaka Metropolitan South',
+      bn: 'বিজয়নগর উপজেলার ঐতিহ্যবাহী ১০ নং পাহাড়পুর ইউনিয়নের সেবায়',
+      en: 'Dedicated to building a modern, drug-free 10 No. Paharpur Union',
     },
   },
 ];
@@ -113,31 +114,34 @@ export const HERO_METRICS = [
 export const FACT_SHEET: { label: BilingualText; value: BilingualText }[] = [
   {
     label: { bn: 'পূর্ণ নাম', en: 'Full Name' },
-    value: { bn: 'মোহাম্মদ ইসহাক সরকার (Md Eshaq Sarker)', en: 'Mohammad Ishaq Sarker (Md Eshaq Sarker)' },
+    value: { bn: 'মোঃ ইসহাক সরকার (Md Eshaq Sarker)', en: 'Md Eshaq Sarker' },
   },
   {
-    label: { bn: 'বর্তমান দায়িত্ব', en: 'Current Office' },
+    label: { bn: 'প্রার্থিতা ও লক্ষ্য', en: 'Candidacy' },
     value: {
-      bn: 'আহ্বায়ক, ঢাকা মহানগর দক্ষিণ — জাতীয় নাগরিক পার্টি (এনসিপি)',
-      en: 'Convener, Dhaka Metropolitan South — National Citizen Party (NCP)',
+      bn: 'চেয়ারম্যান পদপ্রার্থী, ১০ নং পাহাড়পুর ইউনিয়ন পরিষদ',
+      en: 'Chairman Candidate, 10 No. Paharpur Union Parishad',
     },
   },
   {
-    label: { bn: 'পৈতৃক নিবাস ও ভিত্তি', en: 'Roots & Base' },
-    value: { bn: 'বংশাল ও লালবাগ, পুরান ঢাকা', en: 'Bangshal & Lalbagh, Old Dhaka' },
-  },
-  {
-    label: { bn: 'নির্বাচনী জনপদ', en: 'Constituency' },
+    label: { bn: 'সাংগঠনিক দায়িত্ব', en: 'Organizational Role' },
     value: {
-      bn: 'ঢাকা-৭ (ডিএসসিসি ওয়ার্ড ২৩–৩৩, ৩৫, ৩৬, ৫৬ ও ৫৭)',
-      en: 'Dhaka-7 (DSCC Wards 23–33, 35, 36, 56 & 57)',
+      bn: 'সহকারী সেক্রেটারি, বিজয়নগর উপজেলা জামায়াতে ইসলামী',
+      en: 'Assistant Secretary, Bijoynagar Upazila Jamaat-e-Islami',
     },
   },
   {
-    label: { bn: 'পূর্ববর্তী সাংগঠনিক নেতৃত্ব', en: 'Former Leadership' },
+    label: { bn: 'উপজেলা ও জেলা', en: 'Upazila & District' },
     value: {
-      bn: 'সাবেক কেন্দ্রীয় সাংগঠনিক সম্পাদক, ছাত্রদল ও যুবদল',
-      en: 'Former Central Organizing Secretary, Chhatra Dal & Jubo Dal',
+      bn: 'বিজয়নগর উপজেলা, ব্রাহ্মণবাড়িয়া',
+      en: 'Bijoynagar Upazila, Brahmanbaria',
+    },
+  },
+  {
+    label: { bn: 'মূল স্লোগান', en: 'Campaign Motto' },
+    value: {
+      bn: 'চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন',
+      en: 'Let’s Build Paharpur Union Together',
     },
   },
   {
@@ -148,349 +152,350 @@ export const FACT_SHEET: { label: BilingualText; value: BilingualText }[] = [
 
 export const TIMELINE_CHAPTERS: TimelineChapter[] = [
   {
-    id: 'chhatradal',
+    id: 'roots',
     index: '০১',
-    period: { bn: 'ছাত্ররাজনীতি ও সাংগঠনিক ভিত্তি', en: 'Student Politics & Roots' },
+    period: { bn: 'জনপদের সন্তান ও সামাজিক ভিত্তি', en: 'Community Roots & Service' },
     title: {
-      bn: 'জাতীয়তাবাদী ছাত্রদলের কেন্দ্রীয় সাংগঠনিক নেতৃত্ব',
-      en: 'Central Organizing Leadership in Chhatra Dal',
+      bn: 'পাহাড়পুর ইউনিয়নের মানুষের সঙ্গে নিবিড় সম্পর্ক ও সমাজসেবা',
+      en: 'Deep Grassroots Bond Across 10 No. Paharpur Union',
     },
     role: {
-      bn: 'সাবেক কেন্দ্রীয় সাংগঠনিক সম্পাদক, জাতীয়তাবাদী ছাত্রদল',
-      en: 'Former Central Organizing Secretary, Jatiyatabadi Chhatra Dal',
+      bn: 'সমাজসেবক ও স্থানীয় সংগঠক, পাহাড়পুর ইউনিয়ন',
+      en: 'Community Organizer & Social Worker, Paharpur Union',
     },
-    location: { bn: 'ঢাকা ও পুরান ঢাকা', en: 'Dhaka & Old Dhaka' },
+    location: { bn: 'পাহাড়পুর, বিজয়নগর, ব্রাহ্মণবাড়িয়া', en: 'Paharpur, Bijoynagar, Brahmanbaria' },
     summary: {
-      bn: 'পুরান ঢাকার বংশাল ও লালবাগের ঐতিহ্যবাহী সামাজিক পরিমণ্ডলে বেড়ে ওঠা মোহাম্মদ ইসহাক সরকার ছাত্রজীবন থেকেই গণতান্ত্রিক অধিকার ও ছাত্রসমাজের ন্যায্য দাবির আন্দোলনে যুক্ত হন। সাংগঠনিক দক্ষতা ও তৃণমূল সংযোগের কারণে তিনি জাতীয়তাবাদী ছাত্রদলের কেন্দ্রীয় সংসদের সাংগঠনিক সম্পাদকের দায়িত্ব পালন করেন।',
-      en: 'Raised in the historic neighborhoods of Bangshal and Lalbagh in Old Dhaka, Mohammad Ishaq Sarker entered student politics to champion democratic rights. His grassroots organizing strength earned him the post of Central Organizing Secretary of Jatiyatabadi Chhatra Dal.',
+      bn: 'ব্রাহ্মণবাড়িয়া জেলার বিজয়নগর উপজেলার ঐতিহ্যবাহী ১০ নং পাহাড়পুর ইউনিয়নের প্রতিটি গ্রাম, পাড়া ও সাধারণ মানুষের সুখ-দুঃখের সঙ্গে ওতপ্রোতভাবে মিশে আছেন মোঃ ইসহাক সরকার। অলিপুর, মুকুন্দপুর, পাহাড়পুর, দাড়িয়াপুর ও পার্শ্ববর্তী গ্রামগুলোতে প্রান্তিক মানুষের পাশে দাঁড়ানো এবং ন্যায়নিষ্ঠ সামাজিক মূল্যবোধ প্রতিষ্ঠায় তিনি দীর্ঘদিন ধরে কাজ করে যাচ্ছেন।',
+      en: 'Deeply rooted in the 41 villages of 10 No. Paharpur Union under Bijoynagar Upazila, Brahmanbaria, Md Eshaq Sarker has spent years standing beside local families, assisting underserved residents, and fostering ethical community leadership.',
     },
     highlights: {
       bn: [
-        'পুরান ঢাকা ও মহানগরের শিক্ষাপ্রতিষ্ঠানগুলোতে সুসংগঠিত ছাত্রনেতৃত্ব গড়ে তোলা',
-        'ছাত্র অধিকার ও নিরাপদ ক্যাম্পাস আন্দোলনে সম্মুখসারির ভূমিকা',
-        'তৃণমূল কর্মীদের সঙ্গে সরাসরি ও জবাবদিহিমূলক সাংগঠনিক সম্পর্ক স্থাপন',
+        '৪১টি গ্রাম ও ৩৯টি মৌজার সাধারণ মানুষ, মুরুব্বি ও যুবসমাজের সঙ্গে নিবিড় যোগাযোগ',
+        'দরিদ্র ও অসহায় পরিবারের পাশে শীতবস্ত্র, শিক্ষা ও মানবিক সহায়তা কার্যক্রম',
+        'সৎ, আদর্শিক ও সেবামুখী স্থানীয় নেতৃত্ব গড়ে তোলার ধারাবাহিক প্রয়াস',
       ],
       en: [
-        'Built cohesive student committees across Old Dhaka and metropolitan campuses',
-        'Led frontline advocacy for student rights and campus democracy',
-        'Established direct grassroots accountability with neighborhood youth organizers',
+        'Close personal ties with elders, merchants, farmers, and youth across 41 villages',
+        'Year-round community welfare, education aid, and neighborhood solidarity drives',
+        'Consistent commitment to honest, accessible, and service-driven local leadership',
       ],
     },
-    image: IMAGES.heritage,
+    image: IMAGES.logo,
     imageCaption: {
-      bn: 'চিত্র ০২ · পুরান ঢাকার লালবাগ ও ঐতিহাসিক জনপদ, যেখান থেকে তাঁর রাজনৈতিক পথচলার সূচনা',
-      en: 'Fig. 02 · Historic Lalbagh in Old Dhaka, the foundational home of his civic journey',
+      bn: 'অফিসিয়াল ব্র্যান্ড এমব্লেম · চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন — মোঃ ইসহাক সরকার',
+      en: 'Official Campaign Emblem · Let’s Build Paharpur Union Together — Md Eshaq Sarker',
+    },
+    isLogo: true,
+  },
+  {
+    id: 'organization',
+    index: '০২',
+    period: { bn: 'সাংগঠনিক নেতৃত্ব · বিজয়নগর উপজেলা', en: 'Upazila Organizational Leadership' },
+    title: {
+      bn: 'বিজয়নগর উপজেলায় সুসংগঠিত ও ইনসাফভিত্তিক নেতৃত্ব',
+      en: 'Principled Leadership in Bijoynagar Upazila',
+    },
+    role: {
+      bn: 'সহকারী সেক্রেটারি, বিজয়নগর উপজেলা জামায়াতে ইসলামী',
+      en: 'Assistant Secretary, Bijoynagar Upazila Jamaat-e-Islami',
+    },
+    location: { bn: 'বিজয়নগর, ব্রাহ্মণবাড়িয়া', en: 'Bijoynagar, Brahmanbaria' },
+    summary: {
+      bn: 'বিজয়নগর উপজেলা জামায়াতে ইসলামীর সহকারী সেক্রেটারি হিসেবে দায়িত্ব পালনের মধ্য দিয়ে মোঃ ইসহাক সরকার তৃণমূল পর্যায়ের সাংগঠনিক দক্ষতা, স্বচ্ছতা এবং জনসেবামূলক কার্যক্রমে অনন্য ভূমিকা রাখছেন। অন্যায়, দুর্নীতি ও মাদকমুক্ত সমাজ গড়ার লক্ষ্যে তরুণ ও সচেতন নাগরিকদের ঐক্যবদ্ধ করতে তিনি নিরলসভাবে কাজ করছেন।',
+      en: 'Serving as Assistant Secretary of Bijoynagar Upazila Jamaat-e-Islami, Md Eshaq Sarker has championed transparent grassroots organization, uniting conscientious citizens and youth around justice, integrity, and community welfare.',
+    },
+    highlights: {
+      bn: [
+        'উপজেলা ও ইউনিয়ন পর্যায়ে সুশৃঙ্খল ও জনবান্ধব সাংগঠনিক কাঠামো গড়ে তোলা',
+        'মাদক, সন্ত্রাস ও চাঁদাবাজির বিরুদ্ধে সামাজিক সচেতনতা ও গণপ্রতিরোধ গড়ে তোলা',
+        'তরুণ প্রজন্মকে নৈতিক শিক্ষা ও গঠনমূলক সামাজিক কাজে সম্পৃক্ত করা',
+      ],
+      en: [
+        'Strengthened disciplined, accountable grassroots teams across wards and villages',
+        'Led community awareness initiatives against narcotics, extortion, and corruption',
+        'Engaged students and young residents in constructive civic and moral development',
+      ],
+    },
+    image: IMAGES.youth,
+    imageCaption: {
+      bn: 'চিত্র ০২ · বিজয়নগর ও পাহাড়পুরের তরুণ ও সুধীজনদের সঙ্গে উন্নয়নমূলক মতবিনিময়',
+      en: 'Fig. 02 · Policy and community dialogue with youth and local organizers',
     },
   },
   {
-    id: 'jubodal',
-    index: '০২',
-    period: { bn: 'যুবনেতৃত্ব ও ফ্যাসিবাদবিরোধী সংগ্রাম', en: 'Youth Wing & Democratic Struggle' },
+    id: 'outreach',
+    index: '০৩',
+    period: { bn: 'গণসংযোগ ও বাজার সফর', en: 'Grassroots & Market Outreach' },
     title: {
-      bn: 'যুবদলের সাংগঠনিক সম্পাদক ও ৩০০+ মামলার অগ্নিপরীক্ষা',
-      en: 'Jubo Dal Organizing Secretary & Over 300 Political Cases',
+      bn: 'মুকুন্দপুর স্টেশন বাজার ও তোফায়েলনগর বাজারে ব্যাপক গণসংযোগ',
+      en: 'Extensive Outreach Across Mukundapur Station & Tofayelnagar Bazars',
     },
     role: {
-      bn: 'সাবেক কেন্দ্রীয় সাংগঠনিক সম্পাদক, জাতীয়তাবাদী যুবদল',
-      en: 'Former Central Organizing Secretary, Jatiyatabadi Jubo Dal',
+      bn: '১০ নং পাহাড়পুর ইউনিয়ন চেয়ারম্যান পদপ্রার্থী',
+      en: 'Chairman Candidate, 10 No. Paharpur Union',
     },
-    location: { bn: 'ঢাকা মহানগর ও সারাদেশ', en: 'Dhaka Metropolitan & Nationwide' },
+    location: { bn: 'মুকুন্দপুর, তোফায়েলনগর ও ৯টি ওয়ার্ড', en: 'Mukundapur, Tofayelnagar & 9 Wards' },
     summary: {
-      bn: 'পরবর্তীতে তিনি বাংলাদেশ জাতীয়তাবাদী যুবদলের কেন্দ্রীয় নির্বাহী কমিটির সাংগঠনিক সম্পাদকের দায়িত্ব পালন করেন। দীর্ঘ দেড় দশকের গণতান্ত্রিক আন্দোলনে রাজপথে সক্রিয় থাকার কারণে তাঁর বিরুদ্ধে তিন শতাধিক রাজনৈতিক মামলা দায়ের করা হয় এবং তাঁকে দীর্ঘ কারাবরণ ও নিপীড়নের মুখোমুখি হতে হয়। ৫ আগস্ট ২০২৪-এর গণঅভ্যুত্থানের পর অধিকাংশ মামলা থেকে তিনি অব্যাহতি পান।',
-      en: 'Later serving as Central Organizing Secretary of Jubo Dal, he remained on the frontlines of anti-authoritarian street movements. He endured over 300 politically motivated cases and prolonged imprisonment before receiving acquittal in most cases following the August 5, 2024 uprising.',
+      bn: '১০ নং পাহাড়পুর ইউনিয়ন পরিষদ নির্বাচনকে সামনে রেখে মুকুন্দপুর রেলওয়ে স্টেশন বাজার, তোফায়েলনগর বাজারসহ ইউনিয়নের প্রতিটি হাট-বাজার ও গ্রামে নিয়মিত গণসংযোগ পরিচালনা করছেন মোঃ ইসহাক সরকার। ব্যবসায়ী, কৃষক, শ্রমজীবী ও প্রবীণদের সঙ্গে সরাসরি কথা বলে তিনি এলাকার প্রকৃত সমস্যাগুলো চিহ্নিত করছেন।',
+      en: 'Leading an energetic door-to-door campaign across Mukundapur Railway Station Bazar, Tofayelnagar Bazar, and all 9 wards, Md Eshaq Sarker listens directly to shopkeepers, farmers, and families to build a people-first union roadmap.',
     },
     highlights: {
       bn: [
-        'বিগত শাসনামলে গণতন্ত্র পুনরুদ্ধার আন্দোলনে সক্রিয় নেতৃত্ব ও ৩০০+ মামলার মোকাবিলা',
-        'দীর্ঘ কারাভোগ ও আইনি লড়াইয়ের মধ্য দিয়েও রাজপথের কর্মীদের পাশে থাকা',
-        '৫ আগস্ট ২০২৪-এর ছাত্র-জনতার অভ্যুত্থানের পর ন্যায়বিচার ও অব্যাহতি লাভ',
+        'মুকুন্দপুর রেলওয়ে স্টেশন বাজার ও তোফায়েলনগর বাজারে ব্যবসায়ী ও জনগণের ব্যাপক সাড়া',
+        'প্রতিটি ওয়ার্ডে রাস্তাঘাট সংস্কার, জলাবদ্ধতা ও ড্রেনেজ সমস্যার সরেজমিন পরিদর্শন',
+        'দল-মত নির্বিশেষে সকল শ্রেণি-পেশার মানুষের আস্থা ও দোয়া অর্জন',
       ],
       en: [
-        'Stood firm through 300+ political cases during prolonged pro-democracy protests',
-        'Supported incarcerated grassroots activists and their families in Old Dhaka',
-        'Acquitted in most political cases after the historic August 5, 2024 changeover',
+        'Strong grassroots reception across Mukundapur Station Bazar and Tofayelnagar Bazar',
+        'On-the-ground inspections of rural roads, culverts, and drainage needs',
+        'Inclusive outreach welcoming feedback from citizens across every profession',
       ],
     },
     image: IMAGES.outreach,
     imageCaption: {
-      bn: 'চিত্র ০৩ · লালবাগ ও বংশালের সাধারণ মানুষ ও প্রবীণদের সঙ্গে নিবিড় কুশল বিনিময়',
-      en: 'Fig. 03 · Engaging directly with local residents and elders in Lalbagh and Bangshal',
+      bn: 'চিত্র ০৩ · বাজার ও গ্রামে সাধারণ মানুষ এবং প্রবীণদের সঙ্গে সরাসরি কুশল বিনিময়',
+      en: 'Fig. 03 · Listening to local elders and merchants during village outreach',
     },
   },
   {
-    id: 'dhaka7',
-    index: '০৩',
-    period: { bn: 'ফেব্রুয়ারি ২০২৬ · ত্রয়োদশ সংসদ নির্বাচন', en: 'February 2026 · 13th National Election' },
+    id: 'vision2026',
+    index: '০৪',
+    period: { bn: 'আগামীর অঙ্গীকার · একসাথে গড়ি পাহাড়পুর', en: 'The Road Ahead · Paharpur Together' },
     title: {
-      bn: 'ঢাকা-৭ আসনে ‘ফুটবল’ প্রতীকে গণমানুষের স্বতন্ত্র লড়াই',
-      en: 'Independent People’s Campaign in Dhaka-7 with the Football Symbol',
+      bn: '“চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন” — ইনসাফ ও উন্নয়নের রূপরেখা',
+      en: '“Let’s Build Paharpur Union Together” — A Charter of Justice & Progress',
     },
     role: {
-      bn: 'স্বতন্ত্র সংসদ সদস্য প্রার্থী, ঢাকা-৭ (ফুটবল প্রতীক)',
-      en: 'Independent Parliamentary Candidate, Dhaka-7 (Football Symbol)',
+      bn: 'চেয়ারম্যান পদপ্রার্থী, ১০ নং পাহাড়পুর ইউনিয়ন',
+      en: 'Chairman Candidate, 10 No. Paharpur Union',
     },
-    location: { bn: 'লালবাগ, কামরাঙ্গীরচর, বংশাল ও কোতোয়ালি', en: 'Lalbagh, Kamrangirchar, Bangshal & Kotwali' },
+    location: { bn: '১০ নং পাহাড়পুর ইউনিয়ন, বিজয়নগর', en: '10 No. Paharpur Union, Bijoynagar' },
     summary: {
-      bn: 'ত্রয়োদশ জাতীয় সংসদ নির্বাচনে দলীয় মনোনয়ন বঞ্চনার পর পুরান ঢাকার সাধারণ মানুষের ভালোবাসা ও দাবির প্রতি সম্মান জানিয়ে তিনি ঢাকা-৭ আসন থেকে ‘ফুটবল’ প্রতীকে স্বতন্ত্র প্রার্থী হিসেবে প্রতিদ্বন্দ্বিতা করেন। প্রতিকূলতা সত্ত্বেও ১১,৫১৭ ভোট অর্জন করে তিনি প্রমাণ করেন যে তাঁর শক্তি কোনো দলীয় তদবির নয়—বরং স্থানীয় জনগণের আস্থা।',
-      en: 'Respecting grassroots calls from Old Dhaka residents, he contested the 13th Parliamentary Election as an independent candidate in Dhaka-7 under the Football symbol. Securing 11,517 votes despite organizational obstacles demonstrated his enduring local trust.',
+      bn: '“চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন” স্লোগানকে সামনে রেখে দুর্নীতিমুক্ত ইউনিয়ন পরিষদ, হয়রানিমুক্ত জন্মনিবন্ধন ও নাগরিক সনদ সেবা, শতভাগ মাদক নির্মূল, টেকসই গ্রামীণ সড়ক উন্নয়ন এবং যুবসমাজের কর্মসংস্থান সৃষ্টিই মোঃ ইসহাক সরকারের মূল লক্ষ্য।',
+      en: 'Guided by the motto “Let’s Build Paharpur Union Together,” his vision centers on a transparent Union Parishad, hassle-free digital certificates, zero tolerance for narcotics, durable village roads, and dignity for every household.',
     },
     highlights: {
       bn: [
-        'ডিএসসিসির ২৩–৩৩, ৩৫, ৩৬, ৫৬ ও ৫৭ নম্বর ওয়ার্ডের প্রতিটি মহল্লায় সরাসরি গণসংযোগ',
-        'জলাবদ্ধতা নিরসন, মাদকমুক্ত সমাজ ও অগ্নিনিরাপত্তা নিয়ে সুনির্দিষ্ট ইশতেহার উপস্থাপন',
-        'স্বতন্ত্র প্রার্থী হিসেবে ১১,৫১৭ জন ভোটারের সরাসরি সমর্থন ও আস্থা অর্জন',
+        'দুর্নীতি ও ঘুষমুক্ত স্বচ্ছ ইউনিয়ন পরিষদ এবং তাৎক্ষণিক নাগরিক সনদ সেবা',
+        'সীমান্তবর্তী ও স্থানীয় এলাকায় মাদক নির্মূলে জিরো টলারেন্স এবং সামাজিক প্রতিরোধ',
+        'কৃষি, শিক্ষা, স্বাস্থ্য ও যোগাযোগ ব্যবস্থায় সমন্বিত দীর্ঘমেয়াদি উন্নয়ন',
       ],
       en: [
-        'Door-to-door outreach across all 15 wards of Dhaka-7 (Wards 23–33, 35, 36, 56 & 57)',
-        'Published a localized manifesto addressing drainage, fire safety, and youth employment',
-        'Earned 11,517 independent citizen votes rooted in personal community goodwill',
+        'Corruption-free Union Parishad with swift birth registration and citizen certificates',
+        'Zero tolerance against drugs through community vigilance and youth sports',
+        'Coordinated investment in village roads, farming support, schools, and clinics',
       ],
     },
     image: IMAGES.welfare,
     imageCaption: {
-      bn: 'চিত্র ০৪ · পুরান ঢাকার প্রান্তিক ও প্রবীণ নাগরিকদের পাশে সামাজিক সহায়তা ও গণসংযোগ কর্মসূচি',
-      en: 'Fig. 04 · Community care and neighborhood outreach programs across Old Dhaka',
-    },
-  },
-  {
-    id: 'ncp',
-    index: '০৪',
-    period: { bn: 'এপ্রিল ২০২৬ — বর্তমান', en: 'April 2026 — Present' },
-    title: {
-      bn: 'জাতীয় নাগরিক পার্টিতে (এনসিপি) যোগদান ও ঢাকা মহানগর দক্ষিণের নেতৃত্ব',
-      en: 'Joining National Citizen Party (NCP) & Leading Dhaka Metropolitan South',
-    },
-    role: {
-      bn: 'আহ্বায়ক, ঢাকা মহানগর দক্ষিণ — জাতীয় নাগরিক পার্টি (এনসিপি)',
-      en: 'Convener, Dhaka Metropolitan South — National Citizen Party (NCP)',
-    },
-    location: { bn: 'ঢাকা মহানগর দক্ষিণ', en: 'Dhaka Metropolitan South' },
-    summary: {
-      bn: '২৪ এপ্রিল ২০২৬ তারিখে রাজধানীর ইনস্টিটিউশন অব ডিপ্লোমা ইঞ্জিনিয়ার্স মিলনায়তনে হাজারো নেতাকর্মী ও সমর্থকসহ আনুষ্ঠানিকভাবে জাতীয় নাগরিক পার্টিতে (এনসিপি) যোগদান করেন মোহাম্মদ ইসহাক সরকার। এর দুই দিন পর, ২৬ এপ্রিল ২০২৬ তাঁকে এনসিপি ঢাকা মহানগর দক্ষিণ শাখার পুনর্গঠিত আহ্বায়ক কমিটির আহ্বায়ক হিসেবে দায়িত্ব দেওয়া হয়।',
-      en: 'On April 24, 2026, Mohammad Ishaq Sarker formally joined the National Citizen Party (NCP) at the Institution of Diploma Engineers in Dhaka alongside thousands of supporters. Two days later, on April 26, 2026, he was appointed Convener of NCP’s Dhaka Metropolitan South Committee.',
-    },
-    highlights: {
-      bn: [
-        '২৪ এপ্রিল ২০২৬: এনসিপি আহ্বায়ক নাহিদ ইসলামের উপস্থিতিতে আনুষ্ঠানিক যোগদান',
-        '২৬ এপ্রিল ২০২৬: ঢাকা মহানগর দক্ষিণের আহ্বায়ক হিসেবে সাংগঠনিক পুনর্গঠনের দায়িত্ব',
-        'তারুণ্যনির্ভর, দুর্নীতিমুক্ত ও নাগরিক অধিকারকেন্দ্রিক নতুন রাজনৈতিক সংস্কৃতি বিনির্মাণ',
-      ],
-      en: [
-        'April 24, 2026: Welcomed into NCP alongside Convener Nahid Islam and civic activists',
-        'April 26, 2026: Appointed Convener of NCP Dhaka Metropolitan South Committee',
-        'Championing transparent local governance, youth leadership, and state reform',
-      ],
-    },
-    image: IMAGES.rally,
-    imageCaption: {
-      bn: 'চিত্র ০৫ · রাজধানীতে নাগরিক সমাবেশ ও সাংগঠনিক সম্মেলনে বক্তব্য প্রদান',
-      en: 'Fig. 05 · Addressing citizens and organizers at a metropolitan civic assembly in Dhaka',
+      bn: 'চিত্র ০৪ · অসহায় ও প্রবীণ নাগরিকদের পাশে মানবিক ও সামাজিক কল্যাণ উদ্যোগ',
+      en: 'Fig. 04 · Humanitarian care and community welfare programs for local families',
     },
   },
 ];
 
 export const MANIFESTO_ITEMS: ManifestoItem[] = [
   {
-    id: 'drainage',
+    id: 'drug-free',
     number: '০১.',
-    category: 'infrastructure',
-    categoryLabel: { bn: 'অবকাঠামো ও পরিবেশ', en: 'Infrastructure & Environment' },
+    category: 'safety',
+    categoryLabel: { bn: 'নিরাপত্তা ও সমাজ', en: 'Safety & Society' },
     title: {
-      bn: 'জলাবদ্ধতা নিরসন ও আধুনিক ড্রেনেজ ব্যবস্থা',
-      en: 'Flood Relief & Modern Drainage Network',
+      bn: 'শতভাগ মাদক, জুয়া ও চাঁদাবাজিমুক্ত পাহাড়পুর',
+      en: '100% Drug-Free, Safe & Extortion-Free Union',
     },
     description: {
-      bn: 'লালবাগ, কামরাঙ্গীরচর, বংশাল ও চকবাজারের দীর্ঘদিনের বর্ষাকালীন জলাবদ্ধতা দূর করতে খাল উদ্ধার, পাইপলাইন সংস্কার এবং নিয়মিত বর্জ্য ব্যবস্থাপনা নিশ্চিত করা।',
-      en: 'Restoring stormwater lines, clearing blocked drains, and establishing dependable waste collection across Lalbagh, Kamrangirchar, Bangshal, and Chawkbazar.',
+      bn: 'পাহাড়পুর ইউনিয়নের যুবসমাজকে মাদকের ভয়াবহ থাবা থেকে রক্ষা করতে প্রতিটি গ্রামে সামাজিক প্রতিরোধ কমিটি, প্রশাসন ও এলাকাবাসীর সমন্বয়ে কঠোর অবস্থান নিশ্চিত করা।',
+      en: 'Establishing village vigilance committees alongside community elders and youth to eradicate narcotics, gambling, and street extortion across every ward.',
     },
-    targetAreas: { bn: 'কামরাঙ্গীরচর · লালবাগ · বংশাল', en: 'Kamrangirchar · Lalbagh · Bangshal' },
-    metric: { bn: '১৫টি ওয়ার্ডে জরুরি নিষ্কাশন পরিকল্পনা', en: '15-Ward Drainage Action Plan' },
+    targetAreas: { bn: '১–৯ নং ওয়ার্ড · সীমান্তবর্তী ও বাজার এলাকা', en: 'Wards 1–9 · Border & Market Zones' },
+    metric: { bn: 'মাদকের বিরুদ্ধে জিরো টলারেন্স নীতি', en: 'Zero-Tolerance Community Pledge' },
   },
   {
-    id: 'youth-jobs',
+    id: 'roads',
     number: '০২.',
-    category: 'youth',
-    categoryLabel: { bn: 'যুব ও কর্মসংস্থান', en: 'Youth & Employment' },
-    title: {
-      bn: 'মাদকমুক্ত তারুণ্য ও দক্ষতাভিত্তিক কর্মসংস্থান',
-      en: 'Drug-Free Youth & Skill-Driven Employment',
-    },
-    description: {
-      bn: 'পুরান ঢাকা ও ঢাকা দক্ষিণের তরুণদের মাদক ও বেকারত্বের অভিশাপ থেকে রক্ষা করে আইটি প্রশিক্ষণ, ক্ষুদ্র উদ্যোক্তা সহায়তা এবং খেলাধুলার মাঠ পুনরুদ্ধার করা।',
-      en: 'Protecting neighborhood youth from narcotics through vocational IT training hubs, micro-enterprise support, and reclaiming community playgrounds.',
-    },
-    targetAreas: { bn: 'ঢাকা মহানগর দক্ষিণ · যুব সমাজ', en: 'Dhaka South · Youth Centers' },
-    metric: { bn: 'ওয়ার্ডভিত্তিক দক্ষতা ও ক্রীড়া উদ্যোগ', en: 'Ward-Level Skill & Sports Hubs' },
-  },
-  {
-    id: 'fire-safety',
-    number: '০৩.',
-    category: 'safety',
-    categoryLabel: { bn: 'নাগরিক নিরাপত্তা', en: 'Civic Safety' },
-    title: {
-      bn: 'রাসায়নিক গুদাম স্থানান্তর ও অগ্নিনিরাপত্তা বলয়',
-      en: 'Chemical Warehouse Relocation & Fire Safety',
-    },
-    description: {
-      bn: 'আবাসিক এলাকা থেকে ঝুঁকিপূর্ণ রাসায়নিক গুদাম নিরাপদ শিল্পাঞ্চলে স্থানান্তর, ব্যবসায়ীদের পুনর্বাসন এবং প্রতিটি সরু গলিতে ফায়ার হাইড্রেন্ট স্থাপনের দাবি ও বাস্তবায়ন।',
-      en: 'Relocating hazardous chemical storage with fair merchant rehabilitation while installing accessible fire hydrants across dense Old Dhaka lanes.',
-    },
-    targetAreas: { bn: 'চকবাজার · আরমানিটোলা · বংশাল', en: 'Chawkbazar · Armanitola · Bangshal' },
-    metric: { bn: 'জিরো-হ্যাজার্ড আবাসিক নিরাপত্তা লক্ষ্য', en: 'Zero-Hazard Residential Standard' },
-  },
-  {
-    id: 'clean-governance',
-    number: '০৪.',
-    category: 'safety',
-    categoryLabel: { bn: 'নাগরিক নিরাপত্তা', en: 'Civic Safety' },
-    title: {
-      bn: 'চাঁদাবাজি, দখলদারিত্ব ও সন্ত্রাসমুক্ত নিরাপদ জনপদ',
-      en: 'Extortion-Free Commerce & Safe Neighborhoods',
-    },
-    description: {
-      bn: 'ক্ষুদ্র ব্যবসায়ী, ফুটপাত হকার ও সাধারণ নাগরিকদের ওপর যেকোনো ধরনের চাঁদাবাজি ও রাজনৈতিক প্রভাব খাটানো বন্ধ করে স্বচ্ছ নাগরিক কমিটি গঠন।',
-      en: 'Ending street extortion and political intimidation against small merchants and residents through transparent citizen watchdog committees.',
-    },
-    targetAreas: { bn: 'কোতোয়ালি · ইসলামপুর · চকবাজার', en: 'Kotwali · Islampur · Chawkbazar' },
-    metric: { bn: 'স্বচ্ছ নাগরিক জবাবদিহিতা ডেস্ক', en: 'Transparent Citizen Accountability' },
-  },
-  {
-    id: 'heritage-river',
-    number: '০৫.',
-    category: 'heritage',
-    categoryLabel: { bn: 'ঐতিহ্য ও সংস্কৃতি', en: 'Heritage & Culture' },
-    title: {
-      bn: 'পুরান ঢাকার ঐতিহ্য সংরক্ষণ ও বুড়িগঙ্গা পুনরুদ্ধার',
-      en: 'Old Dhaka Heritage & Buriganga Revival',
-    },
-    description: {
-      bn: 'লালবাগ কেল্লা, হোসেনী দালান ও ঐতিহাসিক স্থাপনাগুলোর সুরক্ষা, বুড়িগঙ্গা তীরের পরিবেশবান্ধব ওয়াকওয়ে এবং পুরান ঢাকার শতবর্ষী সংস্কৃতির বিকাশ।',
-      en: 'Preserving Lalbagh Fort and historic landmarks alongside clean Buriganga riverfront walkways and Old Dhaka’s centuries-old cultural heritage.',
-    },
-    targetAreas: { bn: 'লালবাগ · সোয়ারীঘাট · বুড়িগঙ্গা তীর', en: 'Lalbagh · Swarighat · Buriganga' },
-    metric: { bn: 'ঐতিহ্য ও পরিবেশ সুরক্ষা রূপরেখা', en: 'Heritage & Riverfront Charter' },
-  },
-  {
-    id: 'health-education',
-    number: '০৬.',
     category: 'infrastructure',
-    categoryLabel: { bn: 'অবকাঠামো ও পরিবেশ', en: 'Infrastructure & Environment' },
+    categoryLabel: { bn: 'রাস্তাঘাট ও অবকাঠামো', en: 'Roads & Infrastructure' },
     title: {
-      bn: 'সহজলভ্য স্বাস্থ্যসেবা ও নাগরিক ডিজিটাল সহায়তা',
-      en: 'Accessible Healthcare & Civic Service Desks',
+      bn: 'টেকসই গ্রামীণ সড়ক, কালভার্ট ও জলাবদ্ধতা নিরসন',
+      en: 'Durable Rural Roads, Culverts & Drainage',
     },
     description: {
-      bn: 'কামরাঙ্গীরচর ও লালবাগের ঘনবসতিপূর্ণ এলাকার মা-শিশু ও প্রবীণদের জন্য প্রাথমিক স্বাস্থ্যকেন্দ্র আধুনিকায়ন এবং জন্মনিবন্ধন-নাগরিক সেবাকে হয়রানিমুক্ত করা।',
-      en: 'Upgrading primary healthcare clinics for mothers and seniors in Kamrangirchar and Lalbagh while streamlining ward civic documentation.',
+      bn: 'মুকুন্দপুর স্টেশন সড়ক, অলিপুর, পাহাড়পুর ও প্রত্যন্ত গ্রামগুলোর কাঁচা-পাকা রাস্তা সংস্কার, ভাঙা কালভার্ট পুনর্নির্মাণ এবং বর্ষাকালীন জলাবদ্ধতা দূর করা।',
+      en: 'Repairing village feeder roads linking Mukundapur Station, Olipur, and Paharpur, rebuilding damaged culverts, and clearing monsoon drainage channels.',
     },
-    targetAreas: { bn: 'কামরাঙ্গীরচর · ওয়ার্ড ৫৬ ও ৫৭', en: 'Kamrangirchar · Wards 56 & 57' },
-    metric: { bn: 'প্রান্তিক নাগরিক স্বাস্থ্য ও সেবা সহায়তা', en: 'Community Health & Service Desk' },
+    targetAreas: { bn: '৪১টি গ্রাম · মুকুন্দপুর ও অলিপুর সংযোগ', en: '41 Villages · Mukundapur & Olipur Links' },
+    metric: { bn: 'মানসম্মত ও টেকসই কাজ নিশ্চিতকরণ', en: 'Quality-Audited Rural Works' },
+  },
+  {
+    id: 'transparent-up',
+    number: '০৩.',
+    category: 'governance',
+    categoryLabel: { bn: 'স্বচ্ছ ইউনিয়ন পরিষদ', en: 'Transparent Governance' },
+    title: {
+      bn: 'দুর্নীতিমুক্ত, ইনসাফভিত্তিক ও ডিজিটাল নাগরিক সেবা',
+      en: 'Corruption-Free & Fair Union Parishad Services',
+    },
+    description: {
+      bn: 'জন্মনিবন্ধন, ওয়ারিশ সনদ, নাগরিকত্ব সনদ, বয়স্ক-বিধবা ভাতা ও সরকারি বরাদ্দ বণ্টনে কোনো ধরনের ঘুষ বা হয়রানি ছাড়া ন্যায্য ও স্বচ্ছ সেবা নিশ্চিত করা।',
+      en: 'Delivering birth certificates, inheritance documents, and social safety allowances promptly without bribes, favoritism, or unnecessary delays.',
+    },
+    targetAreas: { bn: '১০ নং পাহাড়পুর ইউনিয়ন পরিষদ কার্যালয়', en: '10 No. Paharpur Union Parishad' },
+    metric: { bn: 'উন্মুক্ত বাজেট ও জবাবদিহিতা', en: 'Open Budget & Accountability' },
+  },
+  {
+    id: 'youth-moral',
+    number: '০৪.',
+    category: 'youth',
+    categoryLabel: { bn: 'যুবসমাজ ও শিক্ষা', en: 'Youth & Education' },
+    title: {
+      bn: 'তরুণদের দক্ষতা উন্নয়ন, ক্রীড়া ও মানসম্মত শিক্ষা',
+      en: 'Youth Skill Training, Sports & Quality Education',
+    },
+    description: {
+      bn: 'স্কুল-মাদ্রাসার শিক্ষার মানোন্নয়ন, মেধাবী ও দরিদ্র শিক্ষার্থীদের বৃত্তি সহায়তা, খেলার মাঠ সংরক্ষণ এবং তরুণদের আইটি ও কারিগরি প্রশিক্ষণে উদ্বুদ্ধ করা।',
+      en: 'Supporting schools and madrasas, offering scholarships for deserving students, protecting playgrounds, and creating vocational and IT skill pathways.',
+    },
+    targetAreas: { bn: 'শিক্ষাপ্রতিষ্ঠান ও যুবসমাজ · সমগ্র ইউনিয়ন', en: 'Schools & Youth · Entire Union' },
+    metric: { bn: 'আদর্শ ও দক্ষ প্রজন্ম গঠন', en: 'Empowered Next Generation' },
+  },
+  {
+    id: 'agriculture-market',
+    number: '০৫.',
+    category: 'infrastructure',
+    categoryLabel: { bn: 'কৃষি ও হাট-বাজার', en: 'Agriculture & Markets' },
+    title: {
+      bn: 'কৃষকের ন্যায্য অধিকার ও আধুনিক হাট-বাজার ব্যবস্থাপনা',
+      en: 'Farmer Support & Modern Local Markets',
+    },
+    description: {
+      bn: 'বিজয়নগরের বিখ্যাত লিচু ও কৃষি উৎপাদনকারীদের সার-বীজ-সেচ সুবিধা নিশ্চিত করা এবং মুকুন্দপুর স্টেশন ও তোফায়েলনগর বাজারের পরিচ্ছন্নতা ও নিরাপত্তা উন্নয়ন।',
+      en: 'Supporting Bijoynagar’s renowned lychee and crop farmers with fair agricultural inputs while modernizing sanitation and safety in Mukundapur and Tofayelnagar markets.',
+    },
+    targetAreas: { bn: 'মুকুন্দপুর স্টেশন বাজার · তোফায়েলনগর বাজার', en: 'Mukundapur & Tofayelnagar Bazars' },
+    metric: { bn: '৫টি হাট-বাজার ও কৃষি উন্নয়ন', en: '5 Local Markets & Agri Care' },
+  },
+  {
+    id: 'health-justice',
+    number: '০৬.',
+    category: 'governance',
+    categoryLabel: { bn: 'স্বাস্থ্য ও সামাজিক ন্যায়বিচার', en: 'Health & Social Justice' },
+    title: {
+      bn: 'সহজলভ্য প্রাথমিক স্বাস্থ্যসেবা ও নিরপেক্ষ গ্রাম আদালত',
+      en: 'Accessible Primary Health & Impartial Village Justice',
+    },
+    description: {
+      bn: 'কমিউনিটি ক্লিনিকগুলো সচল রাখা, মা-শিশু ও প্রবীণদের চিকিৎসায় সহায়তা এবং পারিবারিক ও জমি-সংক্রান্ত বিরোধের নিরপেক্ষ, ন্যায্য সামাজিক মীমাংসা নিশ্চিত করা।',
+      en: 'Revitalizing community health clinics for mothers and elders while ensuring fair, impartial local dispute resolution through an honest village court.',
+    },
+    targetAreas: { bn: 'সকল ওয়ার্ড ও কমিউনিটি ক্লিনিক', en: 'All Wards & Community Clinics' },
+    metric: { bn: 'সবার জন্য সমান মর্যাদা ও ইনসাফ', en: 'Equal Dignity & Justice for All' },
   },
 ];
 
 export const AREA_WARD_PROFILES: AreaWardProfile[] = [
   {
-    id: 'lalbagh',
-    name: { bn: 'লালবাগ', en: 'Lalbagh' },
-    wards: { bn: 'ডিএসসিসি ওয়ার্ড ২৩, ২৪, ২৫ ও ২৬', en: 'DSCC Wards 23, 24, 25 & 26' },
+    id: 'mukundapur',
+    name: { bn: 'মুকুন্দপুর ও অলিপুর অঞ্চল', en: 'Mukundapur & Olipur Zone' },
+    wards: { bn: 'মুকুন্দপুর · অলিপুর · ভিটিদাউদপুর · শলীফপুর', en: 'Mukundapur · Olipur · Bhitidaudpur · Shalifpur' },
     focusTitle: {
-      bn: 'ঐতিহ্য সুরক্ষা, যানজট নিরসন ও নিরাপদ আবাসন',
-      en: 'Heritage Conservation, Traffic Relief & Safe Housing',
+      bn: 'স্টেশন বাজার উন্নয়ন, সংযোগ সড়ক ও নাগরিক সেবা কেন্দ্র',
+      en: 'Station Market Upgrade, Connector Roads & Civic Access',
     },
     priorities: {
       bn: [
-        'লালবাগ কেল্লা সংলগ্ন সড়কে শৃঙ্খলা ও পথচারীবান্ধব পরিবেশ',
-        'আজিমপুর ও লালবাগ এলাকায় বিশুদ্ধ পানি ও গ্যাস সরবরাহের স্থায়ী সমাধান',
-        'স্থানীয় খেলার মাঠ ও পাঠাগার পুনরুজ্জীবিতকরণ',
+        'মুকুন্দপুর রেলওয়ে স্টেশন বাজারের ড্রেনেজ, আলোকায়ন ও ব্যবসায়ীদের নিরাপত্তা',
+        'অলিপুর ইউনিয়ন কেন্দ্র ও আশপাশের সড়কগুলোর টেকসই সংস্কার',
+        'যাত্রী ও স্থানীয় শিক্ষার্থীদের নিরাপদ যাতায়াত ও যানজট নিরসন',
       ],
       en: [
-        'Pedestrian-friendly streets around Lalbagh Fort and Azimpur',
-        'Dependable clean water and utility infrastructure for residential blocks',
-        'Reviving neighborhood libraries and youth sports grounds',
+        'Upgraded drainage, street lighting, and merchant security at Mukundapur Station Bazar',
+        'Durable road repairs connecting Olipur Union headquarters and neighboring villages',
+        'Safe daily commuting routes for students, traders, and rail passengers',
       ],
     },
   },
   {
-    id: 'kamrangirchar',
-    name: { bn: 'কামরাঙ্গীরচর', en: 'Kamrangirchar' },
-    wards: { bn: 'ডিএসসিসি ওয়ার্ড ৫৬ ও ৫৭', en: 'DSCC Wards 56 & 57' },
+    id: 'paharpur',
+    name: { bn: 'পাহাড়পুর ও দাড়িয়াপুর অঞ্চল', en: 'Paharpur & Dariapur Zone' },
+    wards: { bn: 'পাহাড়পুর · দাড়িয়াপুর · খাটিংগা · লতিফপুর · ঘনেশপুর', en: 'Paharpur · Dariapur · Khatinga · Latifpur' },
     focusTitle: {
-      bn: 'বর্ষার জলাবদ্ধতা নিরসন, স্বাস্থ্যকেন্দ্র ও সড়ক প্রশস্তকরণ',
-      en: 'Monsoon Flood Relief, Clinics & Road Connectivity',
+      bn: 'শিক্ষা, গ্রামীণ সড়ক প্রশস্তকরণ ও মাদকমুক্ত পাড়া',
+      en: 'Education Quality, Village Roads & Drug-Free Neighborhoods',
     },
     priorities: {
       bn: [
-        'লোহার ব্রিজ থেকে মূল সড়ক ও অভ্যন্তরীণ গলির টেকসই সংস্কার',
-        'শ্রমিক ও নিম্নআয়ের পরিবারের জন্য সাশ্রয়ী স্বাস্থ্যসেবা ও মাতৃসদন',
-        'কামরাঙ্গীরচরে পরিকল্পিত নগরায়ণ ও নদীর তীর সংরক্ষণ',
+        'পাহাড়পুর, দাড়িয়াপুর ও ভাটিরপাড়ার অভ্যন্তরীণ রাস্তাঘাট ও কালভার্ট মেরামত',
+        'স্থানীয় স্কুল, মাদ্রাসা ও খেলার মাঠের পরিবেশ উন্নয়ন',
+        'তরুণদের নিয়ে ক্রীড়া, পাঠাগার ও মাদকবিরোধী সামাজিক কমিটি গঠন',
       ],
       en: [
-        'Widening key feeder roads and repairing internal alley drainage',
-        'Accessible maternal and primary clinics for working families',
-        'Planned urban services and sustainable riverfront protection',
+        'Rebuilding internal roads and culverts across Paharpur, Dariapur, and Bhatirpara',
+        'Improving facilities for local schools, madrasas, and community sports grounds',
+        'Youth sports clubs and village anti-drug awareness committees',
       ],
     },
   },
   {
-    id: 'bangshal',
-    name: { bn: 'বংশাল', en: 'Bangshal' },
-    wards: { bn: 'ডিএসসিসি ওয়ার্ড ৩২, ৩৩, ৩৫ ও ৩৬', en: 'DSCC Wards 32, 33, 35 & 36' },
+    id: 'tofayelnagar',
+    name: { bn: 'তোফায়েলনগর ও জয়পুর অঞ্চল', en: 'Tofayelnagar & Joypur Zone' },
+    wards: { bn: 'জয়পুর · সহদেবপুর · দৌলতপুর · মহব্বতপুর · আলাকপুর', en: 'Joypur · Sahadebpur · Daulatpur · Alakpur' },
     focusTitle: {
-      bn: 'ব্যবসাবান্ধব পরিবেশ, অগ্নিনিরাপত্তা ও চাঁদাবাজিমুক্ত বাজার',
-      en: 'Merchant Security, Fire Readiness & Extortion-Free Trade',
+      bn: 'হাট-বাজার আধুনিকায়ন, কৃষি সহায়তা ও নিরাপদ বাণিজ্য',
+      en: 'Market Modernization, Farmer Aid & Safe Trade',
     },
     priorities: {
       bn: [
-        'বংশাল, নাজিরাবাজার ও নবাবপুরের ক্ষুদ্র ও মাঝারি ব্যবসায়ীদের নিরাপত্তা',
-        'ঝুঁকিপূর্ণ বৈদ্যুতিক তার অপসারণ ও গলিমুখে ফায়ার হাইড্রেন্ট স্থাপন',
-        'স্থানীয় ঐতিহ্যবাহী পুকুর ও উন্মুক্ত স্থান সংরক্ষণ',
+        'তোফায়েলনগর বাজারের বর্জ্য ব্যবস্থাপনা, শেড ও বিশুদ্ধ পানির সুব্যবস্থা',
+        'স্থানীয় কৃষক ও ফলের বাগান চাষিদের ন্যায্য বিপণন সহায়তা',
+        'চাঁদাবাজিমুক্ত বাজার পরিবেশ ও ক্ষুদ্র ব্যবসায়ীদের সুরক্ষা',
       ],
       en: [
-        'Safe commercial corridors for Bangshal and Nawabpur traders',
-        'Overhead cable management and alley-mouth fire safety hydrants',
-        'Preserving Bangshal’s historic ponds and community squares',
+        'Clean water, market sheds, and proper sanitation at Tofayelnagar Bazar',
+        'Better agricultural transport and marketing access for local growers',
+        'Extortion-free market governance protecting small shopkeepers',
       ],
     },
   },
   {
-    id: 'chawkbazar',
-    name: { bn: 'চকবাজার', en: 'Chawkbazar' },
-    wards: { bn: 'ডিএসসিসি ওয়ার্ড ২৭, ২৮, ২৯ ও ৩০', en: 'DSCC Wards 27, 28, 29 & 30' },
+    id: 'nayanpur',
+    name: { bn: 'নয়নপুর ও মধুপুর অঞ্চল', en: 'Nayanpur & Madhupur Zone' },
+    wards: { bn: 'নয়নপুর · মধুপুর · অনন্তপুর · কামালপুর · ঘিলামুড়া', en: 'Nayanpur · Madhupur · Anantapur · Kamalpur' },
     focusTitle: {
-      bn: 'রাসায়নিক নিরাপত্তা, আধুনিক পাইকারি বাণিজ্য ও বর্জ্য ব্যবস্থাপনা',
-      en: 'Chemical Safety, Modern Wholesale Logistics & Sanitation',
+      bn: 'বর্ষাকালীন যোগাযোগ রক্ষা, স্বাস্থ্যসেবা ও বিশুদ্ধ পানি',
+      en: 'All-Weather Connectivity, Clinics & Clean Water',
     },
     priorities: {
       bn: [
-        'ক্ষতিগ্রস্ত না করেই নিরাপদ বিকল্প স্থানে রাসায়নিক গুদাম স্থানান্তর',
-        'রাতের সময় নির্ধারিত পণ্য লোডিং-আনলোডিং ব্যবস্থাপনায় যানজট হ্রাস',
-        'চকবাজার ও উর্দু রোড এলাকায় আধুনিক স্যানিটেশন ও বর্জ্য অপসারণ',
+        'নয়নপুর, অনন্তপুর ও মাধবেরবাগ এলাকায় নিরাপদ পানির টিউবওয়েল স্থাপন',
+        'প্রাথমিক স্বাস্থ্যকেন্দ্রে মা-শিশু ও প্রবীণদের নিয়মিত চিকিৎসাসেবা নিশ্চিত করা',
+        'বর্ষায় তলিয়ে যাওয়া নিচু রাস্তাগুলো উঁচু করে পাকা করার উদ্যোগ',
       ],
       en: [
-        'Fair relocation of hazardous chemical storage to designated zones',
-        'Scheduled night logistics to ease daytime wholesale gridlock',
-        'Upgraded daily sanitation across Chawkbazar and Urdu Road',
+        'Expanding clean drinking water access across Nayanpur, Anantapur, and Madhaberbag',
+        'Regular maternal and senior checkups through active community clinics',
+        'Elevating low-lying monsoon-affected village roads for year-round travel',
       ],
     },
   },
   {
-    id: 'kotwali',
-    name: { bn: 'কোতোয়ালি ও দক্ষিণ ঢাকা', en: 'Kotwali & South Dhaka' },
-    wards: { bn: 'ওয়ার্ড ৩১ ও ঢাকা মহানগর দক্ষিণ', en: 'Ward 31 & Dhaka Metropolitan South' },
+    id: 'goalanagar',
+    name: { bn: 'গোয়ালনগর, চানপুর ও সীমান্তবর্তী গ্রাম', en: 'Goalanagar, Chanpur & Border Villages' },
+    wards: { bn: 'গোয়ালনগর · সেজামুড়া · চানপুর · নজরপুর · লক্ষীপুর · বামুটিয়া', en: 'Goalanagar · Sejamura · Chanpur · Bamutia' },
     focusTitle: {
-      bn: 'নাগরিক অধিকার, তরুণ নেতৃত্ব ও জবাবদিহিমূলক স্থানীয় শাসন',
-      en: 'Citizen Rights, Youth Leadership & Accountable Governance',
+      bn: 'সীমান্তবর্তী নিরাপত্তা, সামাজিক সম্প্রীতি ও প্রান্তিক উন্নয়ন',
+      en: 'Border-Area Safety, Harmony & Inclusive Growth',
     },
     priorities: {
       bn: [
-        'ইসলামপুর, সদরঘাট ও বাবুবাজারে নিরাপদ যাতায়াত ও নদী বন্দর সংযোগ',
-        'ঢাকা মহানগর দক্ষিণের প্রতিটি থানায় এনসিপির নাগরিক সংলাপ কেন্দ্র',
-        'দলীয়করণমুক্ত ও জনবান্ধব স্থানীয় সরকার নির্বাচন প্রস্তুতি',
+        'সীমান্তবর্তী গ্রামগুলোতে মাদক ও চোরাচালান প্রতিরোধে কঠোর সামাজিক অবস্থান',
+        'শ্যামপুর, রূপা, ধোরানাল, মনিপুর, জলিলপুর ও ছানীপুরে সুষম উন্নয়ন বরাদ্দ',
+        'দরিদ্র ও শ্রমজীবী পরিবারগুলোর জন্য শতভাগ স্বচ্ছ ভাতা তালিকা প্রণয়ন',
       ],
       en: [
-        'Safer transit links connecting Islampur, Sadarghat, and Babubazar',
-        'Neighborhood citizen listening desks across every Dhaka South thana',
-        'Building a transparent, youth-led movement for local governance',
+        'Strong community stand against border narcotics and smuggling',
+        'Equitable development funding for Shyampur, Rupa, Dhoranal, Manipur, and Jalilpur',
+        'Fair, verified social safety-net lists reaching every deserving household',
       ],
     },
   },
@@ -498,22 +503,22 @@ export const AREA_WARD_PROFILES: AreaWardProfile[] = [
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'g1',
+    id: 'g-brand',
     figureNumber: { bn: 'চিত্র ০১', en: 'Fig. 01' },
-    category: 'assembly',
-    categoryLabel: { bn: 'জনসভা', en: 'Public Assembly' },
+    category: 'branding',
+    categoryLabel: { bn: 'অফিসিয়াল ব্র্যান্ডিং', en: 'Official Branding' },
     title: {
-      bn: 'রাজধানীতে নাগরিক সমাবেশ ও নতুন রাজনৈতিক প্রত্যয়',
-      en: 'Addressing Metropolitan Civic Assembly in Dhaka',
+      bn: '“চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন” — অফিসিয়াল প্রচারাভিযান লোগো',
+      en: '“Let’s Build Paharpur Union Together” — Official Campaign Emblem',
     },
-    location: { bn: 'ডিপ্লোমা ইঞ্জিনিয়ার্স মিলনায়তন, ঢাকা', en: 'IDEB Auditorium, Dhaka' },
-    date: { bn: 'এপ্রিল ২০২৬', en: 'April 2026' },
+    location: { bn: '১০ নং পাহাড়পুর ইউনিয়ন, বিজয়নগর', en: '10 No. Paharpur Union, Bijoynagar' },
+    date: { bn: '২০২৬', en: '2026' },
     caption: {
-      bn: 'জাতীয় নাগরিক পার্টিতে (এনসিপি) যোগদান এবং ঢাকা মহানগর দক্ষিণের পুনর্গঠন উপলক্ষে আয়োজিত সমাবেশে হাজারো নাগরিক ও তরুণদের উদ্দেশ্যে বক্তব্য।',
-      en: 'Addressing citizens, organizers, and youth delegates on building a transparent, accountable civic politics in Dhaka Metropolitan South.',
+      bn: '১০ নং পাহাড়পুর ইউনিয়ন চেয়ারম্যান পদপ্রার্থী মোঃ ইসহাক সরকারের অফিসিয়াল লোগো ও নির্বাচনী প্রত্যয়।',
+      en: 'Official campaign emblem of Md Eshaq Sarker, Chairman Candidate for 10 No. Paharpur Union.',
     },
-    src: IMAGES.rally,
-    aspect: 'wide',
+    src: IMAGES.logo,
+    aspect: 'square',
   },
   {
     id: 'g2',
@@ -521,14 +526,14 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'outreach',
     categoryLabel: { bn: 'গণসংযোগ', en: 'Outreach' },
     title: {
-      bn: 'পুরান ঢাকার লালবাগ ও বংশালে সাধারণ মানুষের সঙ্গে কুশল বিনিময়',
-      en: 'Grassroots Street Dialogue in Old Dhaka',
+      bn: 'মুকুন্দপুর স্টেশন বাজার ও তোফায়েলনগর বাজারে গণসংযোগ',
+      en: 'Grassroots Outreach Across Local Markets & Villages',
     },
-    location: { bn: 'লালবাগ ও বংশাল, ঢাকা-৭', en: 'Lalbagh & Bangshal, Dhaka-7' },
-    date: { bn: 'ফেব্রুয়ারি ২০২৬', en: 'February 2026' },
+    location: { bn: 'মুকুন্দপুর ও তোফায়েলনগর, পাহাড়পুর', en: 'Mukundapur & Tofayelnagar, Paharpur' },
+    date: { bn: '২০২৬', en: '2026' },
     caption: {
-      bn: 'অলিগলি ও বাজার ঘুরে প্রবীণ মুরুব্বি এবং ক্ষুদ্র ব্যবসায়ীদের দৈনন্দিন সমস্যা ও প্রত্যাশার কথা সরাসরি শোনা।',
-      en: 'Listening directly to neighborhood elders and shopkeepers along historic lanes of Lalbagh and Bangshal.',
+      bn: 'স্থানীয় ব্যবসায়ী, মুরুব্বি ও সাধারণ মানুষের সঙ্গে সরাসরি কুশল বিনিময় এবং এলাকার সমস্যার কথা শোনা।',
+      en: 'Listening directly to local elders, farmers, and merchants across Paharpur Union.',
     },
     src: IMAGES.outreach,
     aspect: 'standard',
@@ -536,202 +541,177 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'g3',
     figureNumber: { bn: 'চিত্র ০৩', en: 'Fig. 03' },
-    category: 'heritage',
-    categoryLabel: { bn: 'পুরান ঢাকা', en: 'Old Dhaka' },
-    title: {
-      bn: 'ঐতিহ্যের লালবাগ কেল্লা ও প্রাণের পুরান ঢাকা',
-      en: 'Historic Lalbagh Fort & Old Dhaka Heritage',
-    },
-    location: { bn: 'লালবাগ, পুরান ঢাকা', en: 'Lalbagh, Old Dhaka' },
-    date: { bn: 'আর্কাইভ ২০২৬', en: 'Archive 2026' },
-    caption: {
-      bn: 'শতবর্ষী ঐতিহ্য ও আধুনিক নাগরিক সুবিধার সমন্বয়ে বাসযোগ্য পুরান ঢাকা গড়ে তোলার অঙ্গীকার।',
-      en: 'Preserving Old Dhaka’s centuries-old Mughal heritage while modernizing essential urban infrastructure.',
-    },
-    src: IMAGES.heritage,
-    aspect: 'wide',
-  },
-  {
-    id: 'g4',
-    figureNumber: { bn: 'চিত্র ০৪', en: 'Fig. 04' },
     category: 'assembly',
-    categoryLabel: { bn: 'জনসভা', en: 'Public Assembly' },
+    categoryLabel: { bn: 'মতবিনিময়', en: 'Community Dialogue' },
     title: {
-      bn: 'তারুণ্য ও পেশাজীবীদের সঙ্গে ঢাকা মহানগর সংলাপ',
-      en: 'Youth & Professionals Policy Roundtable',
+      bn: 'পাহাড়পুরের তরুণ ও সচেতন নাগরিকদের সঙ্গে উন্নয়ন সংলাপ',
+      en: 'Development Roundtable with Paharpur Youth & Organizers',
     },
-    location: { bn: 'ঢাকা মহানগর দক্ষিণ কার্যালয়', en: 'Dhaka Metropolitan South' },
-    date: { bn: 'মে ২০২৬', en: 'May 2026' },
+    location: { bn: 'পাহাড়পুর ইউনিয়ন, বিজয়নগর', en: 'Paharpur Union, Bijoynagar' },
+    date: { bn: '২০২৬', en: '2026' },
     caption: {
-      bn: 'শিক্ষার্থী, তরুণ উদ্যোক্তা ও স্থানীয় সংগঠকদের নিয়ে স্থানীয় সরকার সংস্কার ও কর্মসংস্থান বিষয়ক গোলটেবিল বৈঠক।',
-      en: 'Collaborative policy session with students, young professionals, and ward organizers shaping civic reform proposals.',
+      bn: 'মাদকমুক্ত সমাজ, ক্রীড়া, শিক্ষা ও স্বচ্ছ ইউনিয়ন পরিষদ গড়ার লক্ষ্যে তরুণ সংগঠকদের সঙ্গে মতবিনিময়।',
+      en: 'Collaborative planning session with youth leaders on education, sports, and clean union governance.',
     },
     src: IMAGES.youth,
     aspect: 'standard',
   },
   {
-    id: 'g5',
-    figureNumber: { bn: 'চিত্র ০৫', en: 'Fig. 05' },
+    id: 'g4',
+    figureNumber: { bn: 'চিত্র ০৪', en: 'Fig. 04' },
     category: 'welfare',
     categoryLabel: { bn: 'সমাজসেবা', en: 'Social Welfare' },
     title: {
-      bn: 'প্রান্তিক ও প্রবীণ নাগরিকদের পাশে মানবিক সহায়তা কর্মসূচি',
-      en: 'Community Relief & Elderly Care Drive',
+      bn: 'প্রান্তিক ও অসহায় মানুষের পাশে মানবিক সহায়তা কার্যক্রম',
+      en: 'Humanitarian Care & Neighborhood Support Initiative',
     },
-    location: { bn: 'কামরাঙ্গীরচর ও লালবাগ', en: 'Kamrangirchar & Lalbagh' },
-    date: { bn: 'ডিসেম্বর ২০২৬', en: 'December 2026' },
+    location: { bn: '১০ নং পাহাড়পুর ইউনিয়ন', en: '10 No. Paharpur Union' },
+    date: { bn: '২০২৬', en: '2026' },
     caption: {
-      bn: 'শীতবস্ত্র ও খাদ্য সহায়তা বিতরণ কার্যক্রমে স্বেচ্ছাসেবকদের সঙ্গে নিয়ে অসহায় মানুষের পাশে দাঁড়ানো।',
-      en: 'Neighborhood volunteers distributing winter blankets and essential food parcels with care and dignity.',
+      bn: 'স্বেচ্ছাসেবকদের সঙ্গে নিয়ে ইউনিয়নের প্রবীণ ও অসহায় পরিবারগুলোর মাঝে ভালোবাসা ও সহায়তা পৌঁছে দেওয়া।',
+      en: 'Local volunteers delivering essential care parcels with respect and dignity to elderly residents.',
     },
     src: IMAGES.welfare,
     aspect: 'standard',
   },
   {
-    id: 'g6',
-    figureNumber: { bn: 'চিত্র ০৬', en: 'Fig. 06' },
-    category: 'outreach',
-    categoryLabel: { bn: 'গণসংযোগ', en: 'Outreach' },
+    id: 'g5',
+    figureNumber: { bn: 'চিত্র ০৫', en: 'Fig. 05' },
+    category: 'assembly',
+    categoryLabel: { bn: 'জনসভা', en: 'Public Gathering' },
     title: {
-      bn: 'ঐতিহাসিক স্থাপনার প্রাঙ্গণে নাগরিক প্রত্যয়',
-      en: 'Portrait Among Old Dhaka Arches',
+      bn: 'ইনসাফভিত্তিক সমাজ গঠনে সুধী সমাবেশ ও জনসভা',
+      en: 'Public Assembly for Just & Accountable Local Leadership',
     },
-    location: { bn: 'বংশাল, পুরান ঢাকা', en: 'Bangshal, Old Dhaka' },
+    location: { bn: 'বিজয়নগর, ব্রাহ্মণবাড়িয়া', en: 'Bijoynagar, Brahmanbaria' },
     date: { bn: '২০২৬', en: '2026' },
     caption: {
-      bn: 'পুরান ঢাকার মাটি ও মানুষের অধিকার আদায়ে আপসহীন ও নিরবচ্ছিন্ন জনসেবার অঙ্গীকার।',
-      en: 'Standing rooted in Old Dhaka’s community values and steadfast public accountability.',
+      bn: 'উপজেলা ও ইউনিয়ন পর্যায়ের নেতা-কর্মী এবং সর্বস্তরের জনগণের উপস্থিতিতে উন্নয়ন ও সংস্কারের অঙ্গীকার।',
+      en: 'Addressing citizens and local leaders on building an ethical, transparent union administration.',
     },
-    src: IMAGES.portrait,
-    aspect: 'portrait',
+    src: IMAGES.rally,
+    aspect: 'wide',
   },
 ];
 
 export const PRESS_ARTICLES: PressArticle[] = [
   {
-    id: 'ncp-convener',
+    id: 'mukundapur-outreach',
     tier: 'lead',
-    source: { bn: 'প্রথম আলো · দ্য ডেইলি স্টার', en: 'Prothom Alo · The Daily Star' },
-    date: { bn: '২৬ এপ্রিল ২০২৬', en: 'April 26, 2026' },
+    source: { bn: 'ভয়েস অব ব্রাহ্মণবাড়িয়া ২৪ · দৈনিক কুমিল্লার প্রতিচ্ছবি', en: 'Voice of Brahmanbaria 24 · Daily Cumillar Protichobi' },
+    date: { bn: '২০২৬', en: '2026' },
     readTime: { bn: '৩ মিনিট পাঠ', en: '3 min read' },
     title: {
-      bn: 'এনসিপি ঢাকা মহানগর দক্ষিণের আহ্বায়কের দায়িত্ব পেলেন মোহাম্মদ ইসহাক সরকার',
-      en: 'Mohammad Ishaq Sarker Appointed Convener of NCP Dhaka Metropolitan South',
+      bn: 'মুকুন্দপুর স্টেশন ও তোফায়েলনগর বাজারে মোঃ ইসহাক সরকারের ব্যাপক গণসংযোগ',
+      en: 'Md Eshaq Sarker Leads Massive Grassroots Outreach in Mukundapur & Tofayelnagar',
     },
     deck: {
-      bn: 'জাতীয় নাগরিক পার্টিতে আনুষ্ঠানিকভাবে যোগদানের মাত্র দুই দিন পর ঢাকা মহানগর দক্ষিণের পুনর্গঠিত আহ্বায়ক কমিটির শীর্ষ দায়িত্ব লাভ করেন দীর্ঘদিনের এই রাজপথের সংগঠক।',
-      en: 'Just two days after formally joining the National Citizen Party with thousands of followers, the veteran grassroots organizer was entrusted to lead NCP’s Dhaka Metropolitan South unit.',
+      bn: '১০ নং পাহাড়পুর ইউনিয়নকে মাদকমুক্ত, দুর্নীতিমুক্ত ও মডেল ইউনিয়ন হিসেবে গড়ে তোলার অঙ্গীকার নিয়ে প্রতিটি বাজার ও গ্রামে গণসংযোগ করছেন চেয়ারম্যান পদপ্রার্থী মোঃ ইসহাক সরকার।',
+      en: 'Promising a drug-free, transparent, and model union council, Chairman candidate Md Eshaq Sarker is engaging directly with residents across local markets and villages.',
     },
-    image: IMAGES.rally,
+    image: IMAGES.outreach,
     quote: {
-      bn: '“ব্যক্তিগত পদ-পদবির জন্য নয়, বরং পুরান ঢাকা ও মহানগর দক্ষিণের সাধারণ মানুষের অধিকার, মর্যাদা এবং একটি দুর্নীতিমুক্ত নতুন রাজনৈতিক সংস্কৃতি গড়ার লক্ষ্যেই আমার এই নতুন পথচলা।”',
-      en: '“This new chapter is not about personal titles—it is about restoring dignity, accountability, and genuine citizen representation across Old Dhaka and Metropolitan South.”',
+      bn: '“চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন—আমাদের লক্ষ্য কোনো ব্যক্তিগত স্বার্থ নয়; বরং প্রতিটি ওয়ার্ডে ইনসাফ, স্বচ্ছতা, মাদকমুক্ত পরিবেশ ও টেকসই উন্নয়ন নিশ্চিত করা।”',
+      en: '“Let’s build Paharpur Union together—our goal is not personal gain, but justice, transparency, a drug-free society, and durable development in every ward.”',
     },
     fullText: {
       bn: [
-        '২৬ এপ্রিল ২০২৬ তারিখে জাতীয় নাগরিক পার্টির (এনসিপি) ঢাকা মহানগর দক্ষিণ শাখার পুনর্গঠিত আহ্বায়ক কমিটি ঘোষণা করা হয়, যেখানে মোহাম্মদ ইসহাক সরকারকে আহ্বায়ক এবং এস এম শাহরিয়ারকে সদস্যসচিব হিসেবে দায়িত্ব প্রদান করা হয়।',
-        'এর আগে ২৪ এপ্রিল রাজধানীর ইনস্টিটিউশন অব ডিপ্লোমা ইঞ্জিনিয়ার্স মিলনায়তনে এনসিপির আহ্বায়ক নাহিদ ইসলামসহ কেন্দ্রীয় নেতৃবৃন্দের উপস্থিতিতে ঢাকা-৭ আসনের বিপুলসংখ্যক নেতাকর্মী ও সমর্থক নিয়ে আনুষ্ঠানিকভাবে দলটিতে যোগ দেন তিনি।',
-        'দীর্ঘ রাজনৈতিক জীবনে ছাত্রদল ও যুবদলের কেন্দ্রীয় সাংগঠনিক সম্পাদকের দায়িত্ব পালনকালে ফ্যাসিবাদবিরোধী আন্দোলনে ৩০০-এর বেশি মামলার মুখোমুখি হওয়া এই নেতার অন্তর্ভুক্তিকে ঢাকা মহানগরে এনসিপির সাংগঠনিক শক্তি বৃদ্ধির গুরুত্বপূর্ণ মাইলফলক হিসেবে দেখছেন রাজনৈতিক বিশ্লেষকেরা।',
+        'ব্রাহ্মণবাড়িয়া জেলার বিজয়নগর উপজেলার ১০ নং পাহাড়পুর ইউনিয়ন পরিষদ নির্বাচনকে সামনে রেখে মুকুন্দপুর রেলওয়ে স্টেশন বাজার, তোফায়েলনগর বাজারসহ ইউনিয়নের বিভিন্ন গুরুত্বপূর্ণ এলাকায় ব্যাপক গণসংযোগ করেছেন চেয়ারম্যান পদপ্রার্থী ও বিজয়নগর উপজেলা জামায়াতের সহকারী সেক্রেটারি মোঃ ইসহাক সরকার।',
+        'গণসংযোগকালে তিনি স্থানীয় ব্যবসায়ী, কৃষক, শ্রমজীবী ও তরুণ ভোটারদের সঙ্গে কুশল বিনিময় করেন এবং এলাকার রাস্তাঘাট, জলাবদ্ধতা, শিক্ষা ও নাগরিক সেবার সমস্যাগুলো মনোযোগ দিয়ে শোনেন।',
+        'এ সময় তিনি বলেন, নির্বাচিত হলে ১০ নং পাহাড়পুর ইউনিয়নকে মাদক, সন্ত্রাস ও চাঁদাবাজিমুক্ত করে একটি ইনসাফভিত্তিক ও আধুনিক মডেল ইউনিয়নে রূপান্তর করতে সবাইকে সঙ্গে নিয়ে কাজ করবেন।',
       ],
       en: [
-        'On April 26, 2026, the National Citizen Party (NCP) announced its reconstituted Dhaka Metropolitan South convening committee, appointing Mohammad Ishaq Sarker as Convener alongside SM Shahriar as Member Secretary.',
-        'Two days earlier, on April 24, he formally joined NCP at a packed ceremony at the Institution of Diploma Engineers in Dhaka in the presence of NCP Convener Nahid Islam, joined by a large grassroots delegation from Dhaka-7.',
-        'Having previously served as Central Organizing Secretary of both Chhatra Dal and Jubo Dal and weathered over 300 political cases during democratic movements, his leadership is widely regarded as a major organizational boost for NCP across South Dhaka.',
+        'Ahead of the 10 No. Paharpur Union Parishad election in Bijoynagar, Brahmanbaria, Chairman candidate and Upazila Jamaat Assistant Secretary Md Eshaq Sarker conducted extensive door-to-door outreach across Mukundapur Railway Station Bazar, Tofayelnagar Bazar, and surrounding villages.',
+        'Speaking directly with traders, farmers, elders, and young voters, he listened closely to everyday concerns regarding village roads, drainage, education, and fair access to Union Parishad services.',
+        'He reaffirmed his pledge to unite residents of all walks of life to eliminate narcotics and corruption and transform 10 No. Paharpur into a model union built on justice.',
       ],
     },
   },
   {
-    id: 'dhaka7-election',
+    id: 'drug-free-pledge',
     tier: 'feature',
-    source: { bn: 'যুগান্তর · ঢাকা পোস্ট', en: 'Jugantor · Dhaka Post' },
-    date: { bn: 'ফেব্রুয়ারি ২০২৬', en: 'February 2026' },
+    source: { bn: 'দৈনিক বাংলা সংবাদ', en: 'Daily Bangla Sangbad' },
+    date: { bn: '২০২৬', en: '2026' },
     readTime: { bn: '২ মিনিট পাঠ', en: '2 min read' },
     title: {
-      bn: 'ঢাকা-৭ আসনে ‘ফুটবল’ প্রতীকে স্বতন্ত্র লড়ে ১১,৫১৭ ভোটারের আস্থা অর্জন',
-      en: 'Independent Run in Dhaka-7 Garners 11,517 Citizen Votes Under Football Symbol',
+      bn: 'যুবসমাজকে সঠিক পথে ফেরাতে মাদক নির্মূল ও ক্রীড়া-শিক্ষায় জোর',
+      en: 'Emphasis on Drug Eradication, Youth Guidance & Education',
     },
     deck: {
-      bn: 'লালবাগ, কামরাঙ্গীরচর, বংশাল ও কোতোয়ালির ১৫টি ওয়ার্ডজুড়ে গণসংযোগ ও স্থানীয় উন্নয়ন ইশতেহারে ব্যাপক সাড়া।',
-      en: 'Intensive grassroots campaigning across 15 wards of Lalbagh, Kamrangirchar, Bangshal, and Kotwali spotlighted core urban issues.',
+      bn: 'পাহাড়পুর ইউনিয়নের প্রতিটি গ্রামে সচেতন নাগরিক ও অভিভাবকদের নিয়ে মাদকবিরোধী সামাজিক আন্দোলন গড়ার ঘোষণা।',
+      en: 'Announced village-level civic solidarity with parents and educators to protect youth from narcotics.',
     },
     fullText: {
       bn: [
-        'ত্রয়োদশ জাতীয় সংসদ নির্বাচনে ঢাকা-৭ (ডিএসসিসি ওয়ার্ড ২৩–৩৩, ৩৫, ৩৬, ৫৬ ও ৫৭) আসন থেকে ‘ফুটবল’ প্রতীকে স্বতন্ত্র প্রার্থী হিসেবে প্রতিদ্বন্দ্বিতা করে ১১,৫১৭ ভোট অর্জন করেন মোহাম্মদ ইসহাক সরকার।',
-        'নির্বাচনী প্রচারণায় তিনি পুরান ঢাকার জলাবদ্ধতা নিরসন, মাদক ও চাঁদাবাজি দমন, যুবসমাজের কর্মসংস্থান এবং নাগরিক সেবাকে হয়রানিমুক্ত করার সুনির্দিষ্ট কর্মসূচি তুলে ধরেন, যা স্থানীয় ভোটারদের মধ্যে ইতিবাচক আলোচনার জন্ম দেয়।',
+        'পাহাড়পুর ইউনিয়নের বিভিন্ন ওয়ার্ডে মতবিনিময় সভায় মোঃ ইসহাক সরকার বলেন, একটি সুন্দর ও নিরাপদ সমাজ গড়তে হলে সবার আগে তরুণ প্রজন্মকে মাদক ও অপসংস্কৃতি থেকে রক্ষা করতে হবে।',
+        'তিনি প্রতিটি ওয়ার্ডে খেলার মাঠ সংরক্ষণ, নৈতিক ও কারিগরি শিক্ষার প্রসার এবং অভিভাবক-যুবকদের সমন্বয়ে মাদকমুক্ত পাহাড়পুর গড়ার সুনির্দিষ্ট পরিকল্পনার কথা তুলে ধরেন।',
       ],
       en: [
-        'Contesting the 13th Parliamentary Election as an independent candidate in Dhaka-7 under the Football symbol, Mohammad Ishaq Sarker secured 11,517 votes across Lalbagh, Kamrangirchar, Bangshal, and Kotwali.',
-        'His campaign centered on practical neighborhood remedies—solving monsoon waterlogging, curbing extortion, expanding youth employment, and modernizing fire safety in Old Dhaka.',
+        'Addressing residents across Paharpur Union, Md Eshaq Sarker stressed that building a safe and prosperous community starts with protecting youth from drugs and harmful influences.',
+        'He outlined plans to preserve community playgrounds, encourage moral and vocational education, and build strong village vigilance alongside families.',
       ],
     },
   },
   {
-    id: 'local-govt-youth',
+    id: 'infrastructure-justice',
     tier: 'feature',
-    source: { bn: 'নিউ এজ · দৈনিক ইত্তেফাক', en: 'New Age · Daily Ittefaq' },
-    date: { bn: '২৪ এপ্রিল ২০২৬', en: 'April 24, 2026' },
+    source: { bn: 'আঞ্চলিক সংবাদ আর্কাইভ', en: 'Regional Press Archive' },
+    date: { bn: '২০২৬', en: '2026' },
     readTime: { bn: '২ মিনিট পাঠ', en: '2 min read' },
     title: {
-      bn: 'দলীয়করণমুক্ত স্থানীয় সরকার ও তারুণ্যের নেতৃত্বে নতুন রাজনীতির আহ্বান',
-      en: 'Call for Non-Partisan Local Governance and Youth-Driven Civic Renewal',
+      bn: 'রাস্তাঘাটের টেকসই উন্নয়ন ও ঘুষমুক্ত ইউনিয়ন পরিষদ গড়ার প্রত্যয়',
+      en: 'Pledge for Durable Village Roads & Bribe-Free Union Parishad',
     },
     deck: {
-      bn: 'যোগদান অনুষ্ঠানে স্থানীয় সরকার প্রতিষ্ঠানগুলোকে জনগণের হাতে ফিরিয়ে দেওয়ার প্রত্যয় ব্যক্ত করা হয়।',
-      en: 'Speakers at the Dhaka joining ceremony emphasized empowering citizens and young organizers in upcoming local elections.',
+      bn: 'সরকারি বরাদ্দের শতভাগ স্বচ্ছ ব্যবহার এবং ৪১টি গ্রামে সুষম উন্নয়নের অঙ্গীকার।',
+      en: 'Commitment to transparent public budgets and equitable road development across all 41 villages.',
     },
     fullText: {
       bn: [
-        '২৪ এপ্রিল ২০২৬ রাজধানীর ডিপ্লোমা ইঞ্জিনিয়ার্স মিলনায়তনে আয়োজিত অনুষ্ঠানে এনসিপি নেতৃত্ব স্থানীয় সরকার প্রতিষ্ঠানগুলোকে দলীয়করণের হাত থেকে মুক্ত করে জনগণের প্রকৃত প্রতিনিধি নির্বাচনের আহ্বান জানায়।',
-        'মোহাম্মদ ইসহাক সরকার তাঁর বক্তব্যে দীর্ঘ সংগ্রামের অভিজ্ঞতা ও তারুণ্যের উদ্দীপনাকে একত্রিত করে ঢাকা মহানগর দক্ষিণের প্রতিটি ওয়ার্ডে স্বচ্ছ ও জনবান্ধব সাংগঠনিক কাঠামো গড়ে তোলার প্রতিশ্রুতি দেন।',
+        'সাধারণ মানুষের নাগরিক সনদ, জন্মনিবন্ধন এবং বয়স্ক-বিধবা ভাতা প্রাপ্তিতে কোনো ধরনের হয়রানি বরদাশত করা হবে না বলে ঘোষণা দিয়েছেন মোঃ ইসহাক সরকার।',
+        'পাশাপাশি পাহাড়পুর ইউনিয়নের ৪১টি গ্রামের অবহেলিত সড়ক ও কালভার্টগুলোকে অগ্রাধিকার ভিত্তিতে টেকসইভাবে সংস্কার করার প্রতিশ্রুতি দেন তিনি।',
       ],
       en: [
-        'Speaking at the April 24, 2026 ceremony in Dhaka, NCP leadership stressed protecting local government bodies from partisan capture and preparing community-backed youth candidates nationwide.',
-        'Mohammad Ishaq Sarker pledged to unite veteran grassroots experience with youthful civic energy across every ward of Dhaka Metropolitan South.',
+        'Md Eshaq Sarker pledged that citizens will never face harassment or hidden fees when obtaining birth registrations, certificates, or social welfare allowances.',
+        'He further committed to auditing and upgrading neglected village roads and culverts across all 41 villages of 10 No. Paharpur Union.',
       ],
     },
   },
   {
-    id: 'legal-acquittal',
+    id: 'official-branding-launch',
     tier: 'brief',
-    source: { bn: 'সারা বাংলা · বাংলা স্ট্রিম', en: 'Sarabangla · Bangla Stream' },
-    date: { bn: 'আর্কাইভ ২০২৪–২০২৬', en: 'Archive 2024–2026' },
-    readTime: { bn: '২ মিনিট পাঠ', en: '2 min read' },
+    source: { bn: 'অফিসিয়াল প্রচার সেল · পাহাড়পুর', en: 'Official Campaign Desk · Paharpur' },
+    date: { bn: '২০২৬', en: '2026' },
+    readTime: { bn: '১ মিনিট পাঠ', en: '1 min read' },
     title: {
-      bn: 'তিন শতাধিক রাজনৈতিক মামলার দীর্ঘ লড়াই ও গণঅভ্যুত্থান-পরবর্তী অব্যাহতি',
-      en: 'Enduring Over 300 Political Cases and Acquittals Following August 2024',
+      bn: '“চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন” স্লোগানে ডিজিটাল নাগরিক সংযোগ চালু',
+      en: 'Launch of Digital Citizen Portal Under “Let’s Build Paharpur Union Together”',
     },
     deck: {
-      bn: 'রাজপথে গণতান্ত্রিক আন্দোলনের কারণে দীর্ঘ কারাবাস ও আইনি হয়রানির পর অধিকাংশ মামলা থেকে অব্যাহতি লাভ।',
-      en: 'After years of legal battles and imprisonment during opposition protests, he was acquitted in most cases post-August 5, 2024.',
+      bn: 'দেশ ও প্রবাসে থাকা পাহাড়পুর ইউনিয়নের সকল মানুষের মতামত ও পরামর্শ সরাসরি গ্রহণের উদ্যোগ।',
+      en: 'Enabling Paharpur residents at home and expatriates abroad to share ward concerns and join as volunteers.',
     },
     fullText: {
       bn: [
-        'বিগত সরকারের আমলে গণতান্ত্রিক ও ফ্যাসিবাদবিরোধী আন্দোলনে সক্রিয় ভূমিকার কারণে মোহাম্মদ ইসহাক সরকারের বিরুদ্ধে ৩০০-এর বেশি রাজনৈতিক মামলা দায়ের করা হয়েছিল।',
-        '৫ আগস্ট ২০২৪-এর ছাত্র-জনতার গণঅভ্যুত্থানের পর পরিবর্তিত প্রেক্ষাপটে আইনি প্রক্রিয়ায় তিনি অধিকাংশ মামলা থেকে অব্যাহতি লাভ করেন এবং পুনরায় পূর্ণ উদ্যমে জনসেবায় আত্মনিয়োগ করেন।',
+        'পাহাড়পুর ইউনিয়নের ৯টি ওয়ার্ডের বাসিন্দা এবং প্রবাসে অবস্থানরত ভাই-বোনদের সঙ্গে সরাসরি যোগাযোগ রক্ষার জন্য অফিসিয়াল ফেসবুক পেজ ও ওয়েব পোর্টালের মাধ্যমে নাগরিক মতামত গ্রহণ কার্যক্রম চালু করা হয়েছে।',
+        'যেকোনো নাগরিক এলাকার সমস্যা, উন্নয়ন প্রস্তাবনা অথবা স্বেচ্ছাসেবক হিসেবে যুক্ত হওয়ার আবেদন সরাসরি এই পোর্টালের মাধ্যমে পাঠাতে পারবেন।',
       ],
       en: [
-        'During the previous regime, over 300 political cases were filed against Mohammad Ishaq Sarker for his active leadership in pro-democracy demonstrations.',
-        'Following the August 5, 2024 student-people uprising, he received acquittal in most cases and resumed full-scale community engagement across Old Dhaka.',
+        'To stay closely connected with residents across all 9 wards and Paharpur expatriates worldwide, the official digital desk and Facebook channel now welcome direct suggestions and volunteer sign-ups.',
       ],
     },
   },
 ];
 
 export const WARDS_LIST = [
-  { bn: 'ওয়ার্ড ২৩ (লালবাগ)', en: 'Ward 23 (Lalbagh)' },
-  { bn: 'ওয়ার্ড ২৪ (লালবাগ)', en: 'Ward 24 (Lalbagh)' },
-  { bn: 'ওয়ার্ড ২৫ (লালবাগ)', en: 'Ward 25 (Lalbagh)' },
-  { bn: 'ওয়ার্ড ২৬ (আজিমপুর-লালবাগ)', en: 'Ward 26 (Azimpur-Lalbagh)' },
-  { bn: 'ওয়ার্ড ২৭ (চকবাজার)', en: 'Ward 27 (Chawkbazar)' },
-  { bn: 'ওয়ার্ড ২৮ (চকবাজার)', en: 'Ward 28 (Chawkbazar)' },
-  { bn: 'ওয়ার্ড ২৯ (চকবাজার-ইসলামবাগ)', en: 'Ward 29 (Chawkbazar-Islambagh)' },
-  { bn: 'ওয়ার্ড ৩০ (চকবাজার)', en: 'Ward 30 (Chawkbazar)' },
-  { bn: 'ওয়ার্ড ৩১ (কোতোয়ালি-আরমানিটোলা)', en: 'Ward 31 (Kotwali-Armanitola)' },
-  { bn: 'ওয়ার্ড ৩২ (বংশাল)', en: 'Ward 32 (Bangshal)' },
-  { bn: 'ওয়ার্ড ৩৩ (বংশাল-আগামাসিহ লেন)', en: 'Ward 33 (Bangshal)' },
-  { bn: 'ওয়ার্ড ৩৫ (বংশাল-মালিটোলা)', en: 'Ward 35 (Bangshal-Malitola)' },
-  { bn: 'ওয়ার্ড ৩৬ (কোতোয়ালি-তাঁতীবাজার)', en: 'Ward 36 (Kotwali-Tantibazar)' },
-  { bn: 'ওয়ার্ড ৫৬ (কামরাঙ্গীরচর)', en: 'Ward 56 (Kamrangirchar)' },
-  { bn: 'ওয়ার্ড ৫৭ (কামরাঙ্গীরচর)', en: 'Ward 57 (Kamrangirchar)' },
-  { bn: 'ঢাকা মহানগর দক্ষিণ (অন্যান্য ওয়ার্ড)', en: 'Dhaka Metropolitan South (Other Wards)' },
+  { bn: '১ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 01 — 10 No. Paharpur Union' },
+  { bn: '২ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 02 — 10 No. Paharpur Union' },
+  { bn: '৩ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 03 — 10 No. Paharpur Union' },
+  { bn: '৪ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 04 — 10 No. Paharpur Union' },
+  { bn: '৫ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 05 — 10 No. Paharpur Union' },
+  { bn: '৬ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 06 — 10 No. Paharpur Union' },
+  { bn: '৭ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 07 — 10 No. Paharpur Union' },
+  { bn: '৮ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 08 — 10 No. Paharpur Union' },
+  { bn: '৯ নং ওয়ার্ড — ১০ নং পাহাড়পুর ইউনিয়ন', en: 'Ward 09 — 10 No. Paharpur Union' },
+  { bn: 'বিজয়নগর উপজেলা / প্রবাসী পাহাড়পুরবাসী', en: 'Bijoynagar Upazila / Expatriate Supporter' },
 ];

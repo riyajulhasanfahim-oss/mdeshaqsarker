@@ -3,13 +3,13 @@
 @theme {
   --font-serif: "Noto Serif Bengali", "Playfair Display", Georgia, serif;
   --font-sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-canvas: #F9F7F3;
-  --color-surface: #EFECE6;
-  --color-ink: #18181B;
-  --color-muted: #57534E;
-  --color-forest: #14532D;
-  --color-forest-hover: #0F3F22;
-  --color-crimson: #991B1B;
+  --color-canvas: #F8FAF8;
+  --color-surface: #EDF3EE;
+  --color-ink: #141A15;
+  --color-muted: #4A554E;
+  --color-brand-green: #04571B;
+  --color-brand-green-dark: #034114;
+  --color-brand-red: #D61F26;
 }
 
 @layer base {
@@ -30,7 +30,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #14532D;
+    outline: 2px solid #04571B;
     outline-offset: 2px;
   }
 }

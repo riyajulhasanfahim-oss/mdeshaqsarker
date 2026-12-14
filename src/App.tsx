@@ -59,7 +59,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F7F3] text-[#18181B]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAF8] text-[#141A15]">
       <Navbar lang={lang} activeSection={activeSection} />
 
       <main className="flex-1">
