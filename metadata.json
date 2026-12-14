@@ -1,0 +1,6 @@
+{
+  "name": "মোহাম্মদ ইসহাক সরকার | Md Eshaq Sarker",
+  "description": "আহ্বায়ক, ঢাকা মহানগর দক্ষিণ (জাতীয় নাগরিক পার্টি - এনসিপি) এবং পুরান ঢাকা ও ঢাকা-৭ জনপদের রাজনীতিবিদ মোহাম্মদ ইসহাক সরকারের অফিসিয়াল ওয়েব পোর্টাল।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
