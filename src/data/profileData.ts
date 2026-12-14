@@ -71,9 +71,15 @@ export const OFFICIAL_LINKS = {
 };
 
 export const BRAND_LOGO = '/assets/aistudio/20261214_120459_c8579a17.png';
+export const CAMPAIGN_BANNER =
+  '/assets/aistudio/file_000000002c108211b9b18668d96b54f8_e2679dc7.png';
+export const CAMPAIGN_BANNER_SECONDARY =
+  '/assets/aistudio/1797230199454_575302c3.jpg';
 
 export const IMAGES = {
   logo: BRAND_LOGO,
+  banner: CAMPAIGN_BANNER,
+  bannerSecondary: CAMPAIGN_BANNER_SECONDARY,
   rally: '/src/assets/images/public_rally_dhaka_1797226349634.jpg',
   outreach: '/src/assets/images/community_outreach_1797226351487.jpg',
   youth: '/src/assets/images/youth_dialogue_ncp_1797226352703.jpg',
@@ -114,7 +120,10 @@ export const HERO_METRICS = [
 export const FACT_SHEET: { label: BilingualText; value: BilingualText }[] = [
   {
     label: { bn: 'পূর্ণ নাম', en: 'Full Name' },
-    value: { bn: 'মোঃ ইসহাক সরকার (Md Eshaq Sarker)', en: 'Md Eshaq Sarker' },
+    value: {
+      bn: 'মোহাম্মদ ইছহাক মিয়া (মোঃ ইসহাক সরকার)',
+      en: 'Mohammad Eshaq Mia (Md Eshaq Sarker)',
+    },
   },
   {
     label: { bn: 'প্রার্থিতা ও লক্ষ্য', en: 'Candidacy' },
@@ -286,10 +295,10 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
         'Coordinated investment in village roads, farming support, schools, and clinics',
       ],
     },
-    image: IMAGES.welfare,
+    image: IMAGES.banner,
     imageCaption: {
-      bn: 'চিত্র ০৪ · অসহায় ও প্রবীণ নাগরিকদের পাশে মানবিক ও সামাজিক কল্যাণ উদ্যোগ',
-      en: 'Fig. 04 · Humanitarian care and community welfare programs for local families',
+      bn: 'অফিসিয়াল নির্বাচনী ব্যানার · সৎ, দুর্নীতিমুক্ত ও জনসেবামূলক ইউনিয়ন গড়ার লক্ষ্যে — মোহাম্মদ ইছহাক মিয়া',
+      en: 'Official Election Banner · Building an Honest, Corruption-Free Union — Mohammad Eshaq Mia',
     },
   },
 ];
@@ -503,10 +512,28 @@ export const AREA_WARD_PROFILES: AreaWardProfile[] = [
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'g-brand',
+    id: 'g-banner',
     figureNumber: { bn: 'চিত্র ০১', en: 'Fig. 01' },
     category: 'branding',
-    categoryLabel: { bn: 'অফিসিয়াল ব্র্যান্ডিং', en: 'Official Branding' },
+    categoryLabel: { bn: 'অফিসিয়াল ব্যানার', en: 'Official Banner' },
+    title: {
+      bn: 'সৎ, দুর্নীতিমুক্ত ও জনসেবামূলক ইউনিয়ন গড়ার লক্ষ্যে — চেয়ারম্যান পদপ্রার্থী মোহাম্মদ ইছহাক মিয়া',
+      en: 'Official Campaign Banner — Chairman Candidate Mohammad Eshaq Mia',
+    },
+    location: { bn: '১০ নং পাহাড়পুর ইউনিয়ন, বিজয়নগর', en: '10 No. Paharpur Union, Bijoynagar' },
+    date: { bn: '২০২৬', en: '2026' },
+    caption: {
+      bn: 'আসন্ন ১০ নং পাহাড়পুর ইউনিয়ন পরিষদ নির্বাচনে সৎ, দুর্নীতিমুক্ত ও জনসেবামূলক ইউনিয়ন গড়ার প্রত্যয়ে অফিসিয়াল নির্বাচনী ব্যানার।',
+      en: 'Official campaign banner for the upcoming 10 No. Paharpur Union Parishad election.',
+    },
+    src: IMAGES.banner,
+    aspect: 'wide',
+  },
+  {
+    id: 'g-brand',
+    figureNumber: { bn: 'চিত্র ০২', en: 'Fig. 02' },
+    category: 'branding',
+    categoryLabel: { bn: 'অফিসিয়াল লোগো', en: 'Official Emblem' },
     title: {
       bn: '“চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন” — অফিসিয়াল প্রচারাভিযান লোগো',
       en: '“Let’s Build Paharpur Union Together” — Official Campaign Emblem',
@@ -522,7 +549,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g2',
-    figureNumber: { bn: 'চিত্র ০২', en: 'Fig. 02' },
+    figureNumber: { bn: 'চিত্র ০৩', en: 'Fig. 03' },
     category: 'outreach',
     categoryLabel: { bn: 'গণসংযোগ', en: 'Outreach' },
     title: {
@@ -540,7 +567,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g3',
-    figureNumber: { bn: 'চিত্র ০৩', en: 'Fig. 03' },
+    figureNumber: { bn: 'চিত্র ০৪', en: 'Fig. 04' },
     category: 'assembly',
     categoryLabel: { bn: 'মতবিনিময়', en: 'Community Dialogue' },
     title: {
@@ -558,7 +585,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g4',
-    figureNumber: { bn: 'চিত্র ০৪', en: 'Fig. 04' },
+    figureNumber: { bn: 'চিত্র ০৫', en: 'Fig. 05' },
     category: 'welfare',
     categoryLabel: { bn: 'সমাজসেবা', en: 'Social Welfare' },
     title: {
@@ -576,7 +603,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g5',
-    figureNumber: { bn: 'চিত্র ০৫', en: 'Fig. 05' },
+    figureNumber: { bn: 'চিত্র ০৬', en: 'Fig. 06' },
     category: 'assembly',
     categoryLabel: { bn: 'জনসভা', en: 'Public Gathering' },
     title: {
@@ -609,7 +636,7 @@ export const PRESS_ARTICLES: PressArticle[] = [
       bn: '১০ নং পাহাড়পুর ইউনিয়নকে মাদকমুক্ত, দুর্নীতিমুক্ত ও মডেল ইউনিয়ন হিসেবে গড়ে তোলার অঙ্গীকার নিয়ে প্রতিটি বাজার ও গ্রামে গণসংযোগ করছেন চেয়ারম্যান পদপ্রার্থী মোঃ ইসহাক সরকার।',
       en: 'Promising a drug-free, transparent, and model union council, Chairman candidate Md Eshaq Sarker is engaging directly with residents across local markets and villages.',
     },
-    image: IMAGES.outreach,
+    image: IMAGES.banner,
     quote: {
       bn: '“চলো একসাথে গড়ি পাহাড়পুর ইউনিয়ন—আমাদের লক্ষ্য কোনো ব্যক্তিগত স্বার্থ নয়; বরং প্রতিটি ওয়ার্ডে ইনসাফ, স্বচ্ছতা, মাদকমুক্ত পরিবেশ ও টেকসই উন্নয়ন নিশ্চিত করা।”',
       en: '“Let’s build Paharpur Union together—our goal is not personal gain, but justice, transparency, a drug-free society, and durable development in every ward.”',

@@ -59,13 +59,13 @@ export function PressSection({ lang }: PressSectionProps) {
 
         {/* Tier 1: Lead Story */}
         <article className="mt-10 pb-10 border-b border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6">
-            <div className="h-full min-h-[260px] overflow-hidden rounded-lg bg-[#EDF3EE] border border-stone-200">
+          <div className="lg:col-span-6 flex items-center">
+            <div className="w-full overflow-hidden rounded-lg bg-white border border-stone-200">
               {leadArticle.image && (
                 <ResilientImage
                   src={leadArticle.image}
                   alt={leadArticle.title[lang]}
-                  className="w-full h-full object-cover"
+                  className="w-full h-auto block object-contain"
                   fallbackTitle={leadArticle.title[lang]}
                 />
               )}

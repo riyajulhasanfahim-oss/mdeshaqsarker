@@ -221,6 +221,8 @@ export function BiographyTimeline({ lang }: BiographyTimelineProps) {
                   className={`flex-1 min-h-[260px] sm:min-h-[340px] lg:min-h-0 overflow-hidden rounded-md border border-stone-200/90 ${
                     activeChapter.isLogo
                       ? 'bg-[#F8FAF8] flex items-center justify-center p-6'
+                      : activeChapter.id === 'vision2026'
+                      ? 'bg-white flex items-center justify-center p-2'
                       : 'bg-[#EDF3EE]'
                   }`}
                 >
@@ -230,6 +232,8 @@ export function BiographyTimeline({ lang }: BiographyTimelineProps) {
                     className={
                       activeChapter.isLogo
                         ? 'w-full max-w-[300px] aspect-square object-contain'
+                        : activeChapter.id === 'vision2026'
+                        ? 'w-full h-auto object-contain'
                         : 'w-full h-full object-cover'
                     }
                     fallbackTitle={activeChapter.title[lang]}

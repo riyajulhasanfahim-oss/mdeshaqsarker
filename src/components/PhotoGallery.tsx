@@ -151,8 +151,9 @@ export function PhotoGallery({ lang }: PhotoGalleryProps) {
                 ? 'lg:col-span-5'
                 : 'lg:col-span-7';
             const heightClass =
-              photo.aspect === 'wide' ? 'aspect-[21/9]' : 'aspect-[4/3]';
+              photo.aspect === 'wide' ? 'aspect-[2/1]' : 'aspect-[4/3]';
             const isBrandEmblem = photo.aspect === 'square';
+            const isCampaignBanner = photo.id === 'g-banner';
 
             return (
               <figure key={photo.id} className={`${colSpanClass} group flex flex-col`}>
@@ -162,6 +163,8 @@ export function PhotoGallery({ lang }: PhotoGalleryProps) {
                   className={`relative w-full ${heightClass} overflow-hidden rounded-lg border border-stone-200 text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-[#04571B] ${
                     isBrandEmblem
                       ? 'bg-white p-6 flex items-center justify-center'
+                      : isCampaignBanner
+                      ? 'bg-white flex items-center justify-center'
                       : 'bg-[#EDF3EE]'
                   }`}
                   aria-label={`${photo.title[lang]} — ${lang === 'bn' ? 'বড় করে দেখুন' : 'View larger'}`}
@@ -172,6 +175,8 @@ export function PhotoGallery({ lang }: PhotoGalleryProps) {
                     className={
                       isBrandEmblem
                         ? 'h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]'
+                        : isCampaignBanner
+                        ? 'w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.01]'
                         : 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]'
                     }
                     fallbackTitle={photo.title[lang]}
